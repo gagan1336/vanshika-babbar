@@ -1,164 +1,310 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'motion/react'
-import { scrollToId } from './smooth-scroll'
+import { ChevronDown, Menu, ShoppingBag, X } from 'lucide-react'
+import { useStoreCartStore } from '@/lib/use-store-cart'
 
-const LINKS = [
-  { label: 'Philosophy', id: 'philosophy' },
-  { label: 'Collection', id: 'signature' },
-  { label: 'Materials', id: 'materials' },
-  { label: 'The Journey', id: 'journey' },
-  { label: 'Consultation', id: 'consultation' },
-]
-
-export function SiteNav({ ready }: { ready: boolean }) {
-  const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
+function NavStoreCartTrigger({ useLightText }: { useLightText: boolean }) {
+  const [hydrated, setHydrated] = useState(false)
+  const items = useStoreCartStore((s) => s.items)
+  const setCartOpen = useStoreCartStore((s) => s.setCartOpen)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60)
-    window.addEventListener('scroll', onScroll)
+    setHydrated(true)
+  }, [])
+
+  const count = hydrated ? items.reduce((acc, item) => acc + item.qty, 0) : 0
+
+  return (
+    <button
+      type="button"
+      onClick={() => setCartOpen(true)}
+      aria-label={`Open store shopping bag (${count} items)`}
+      className={`inline-flex items-center gap-2 border px-3.5 py-2.5 text-[10px] uppercase tracking-luxe transition-all duration-300 ${
+        useLightText
+          ? 'border-ivory/35 text-ivory hover:border-gold hover:text-gold'
+          : 'border-sand-line text-chocolate hover:border-chocolate'
+      }`}
+    >
+      <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.5} />
+      <span>Bag{count > 0 ? ` (${count})` : ''}</span>
+    </button>
+  )
+}
+
+const NAV_LINKS = [
+  { label: 'Store', href: '/collections' },
+  { label: 'Custom Suits', href: '/design' },
+]
+
+const HOUSE_DROPDOWN_LINKS = [
+  { label: 'Services', href: '/services' },
+  { label: 'About', href: '/about' },
+  { label: 'Brands', href: '/brands' },
+]
+
+export function SiteNav({ darkHero = false }: { darkHero?: boolean }) {
+  const pathname = usePathname()
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [houseOpen, setHouseOpen] = useState(false)
+  const houseRef = useRef<HTMLDivElement>(null)
+  const closeTimerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const go = (id: string) => {
+  useEffect(() => {
     setOpen(false)
-    scrollToId(id)
+    setHouseOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!houseOpen) return
+    const onDocDown = (e: PointerEvent) => {
+      if (houseRef.current && !houseRef.current.contains(e.target as Node)) {
+        setHouseOpen(false)
+      }
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setHouseOpen(false)
+    }
+    document.addEventListener('pointerdown', onDocDown)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDocDown)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [houseOpen])
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current)
+    }
+  }, [])
+
+  const openHouse = () => {
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current)
+    setHouseOpen(true)
   }
+
+  const scheduleCloseHouse = () => {
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current)
+    closeTimerRef.current = window.setTimeout(() => setHouseOpen(false), 140)
+  }
+
+  const houseActive = HOUSE_DROPDOWN_LINKS.some(
+    (item) => pathname === item.href || pathname.startsWith(`${item.href}/`)
+  )
+
+  const useLightText = darkHero && !scrolled && !open
 
   return (
     <>
-      <motion.header
-        initial={{ y: -100, opacity: 0 }}
-        animate={ready ? { y: 0, opacity: 1 } : {}}
-        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-        className={`fixed inset-x-0 top-0 z-[500] transition-all duration-700 ${
-          scrolled
-            ? 'border-b border-ink/8 bg-ivory/85 backdrop-blur-xl'
-            : 'border-b border-transparent'
-        }`}
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled
+          ? 'border-b border-chocolate/10 bg-ivory/95 backdrop-blur-md'
+          : darkHero
+            ? 'border-b border-ivory/10 bg-chocolate-deep/35 backdrop-blur-sm'
+            : 'border-b border-chocolate/10 bg-ivory/95 backdrop-blur-md'
+          }`}
       >
-        <nav className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-5 sm:px-10 md:py-6">
-          {/* Logo */}
-          <button
-            onClick={() => go('top')}
-            className="flex items-center gap-4"
-            data-cursor="Top"
-          >
-            <div className={`flex h-10 w-10 items-center justify-center border transition-colors duration-500 ${
-              scrolled ? 'border-ink/20' : 'border-ivory/20'
-            }`}>
-              <span className={`font-serif text-sm transition-colors duration-500 ${
-                scrolled ? 'text-ink' : 'text-ivory'
-              }`}>VB</span>
+        <nav
+          aria-label="Primary Navigation"
+          className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4 sm:px-10 md:py-5"
+        >
+          {/* Monogram & House Title */}
+          <Link href="/" className="group flex items-center gap-3.5 focus:outline-none">
+            <div
+              className={`flex h-10 w-10 items-center justify-center border transition-colors duration-300 ${useLightText
+                ? 'border-gold/60 bg-chocolate-deep/80 text-ivory group-hover:border-gold'
+                : 'border-chocolate bg-chocolate text-ivory group-hover:border-gold group-hover:bg-chocolate-deep'
+                }`}
+            >
+              <span className="font-serif text-sm tracking-wider">VB</span>
             </div>
             <div className="flex flex-col leading-none">
-              <span className={`font-serif text-lg tracking-wide transition-colors duration-500 sm:text-xl ${
-                scrolled ? 'text-ink' : 'text-ivory'
-              }`}>
+              <span
+                className={`font-serif text-lg tracking-wide transition-colors duration-300 sm:text-xl ${useLightText ? 'text-ivory' : 'text-chocolate'
+                  }`}
+              >
                 Vanshika Babbar
               </span>
-              <span className={`mt-1 text-[8px] uppercase tracking-luxe transition-colors duration-500 ${
-                scrolled ? 'text-muted-foreground' : 'text-ivory/50'
-              }`}>
-                Bespoke Tailor · Dubai
+              <span
+                className={`mt-1 text-[9px] uppercase tracking-luxe transition-colors duration-300 ${useLightText ? 'text-ivory/65' : 'text-taupe'
+                  }`}
+              >
+                Dubai · Delhi
               </span>
             </div>
-          </button>
+          </Link>
 
-          {/* Desktop links */}
-          <div className="hidden items-center gap-10 lg:flex">
-            {LINKS.map((l) => (
+          {/* Desktop Links */}
+          <div className="hidden items-center gap-8 lg:flex">
+            {NAV_LINKS.map((item) => {
+              const active =
+                pathname === item.href ||
+                (item.href !== '/' && pathname.startsWith(`${item.href}/`))
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`relative text-[10px] uppercase tracking-luxe transition-colors duration-300 ${useLightText
+                    ? active
+                      ? 'text-gold'
+                      : 'text-ivory/80 hover:text-ivory'
+                    : active
+                      ? 'text-chocolate font-medium'
+                      : 'text-taupe hover:text-chocolate'
+                    }`}
+                >
+                  {item.label}
+                  <span
+                    className={`absolute -bottom-1.5 left-0 h-px bg-gold transition-all duration-300 ${active ? 'w-full' : 'w-0'
+                      }`}
+                  />
+                </Link>
+              )
+            })}
+
+            <div
+              ref={houseRef}
+              className="relative"
+              onMouseEnter={openHouse}
+              onMouseLeave={scheduleCloseHouse}
+            >
               <button
-                key={l.id}
-                onClick={() => go(l.id)}
-                className={`group relative text-[10px] uppercase tracking-luxe transition-colors duration-500 ${
-                  scrolled ? 'text-ink/60 hover:text-ink' : 'text-ivory/60 hover:text-ivory'
+                type="button"
+                aria-expanded={houseOpen}
+                aria-haspopup="menu"
+                onClick={() => setHouseOpen((v) => !v)}
+                className={`relative inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-luxe transition-colors duration-300 ${
+                  useLightText
+                    ? houseActive || houseOpen
+                      ? 'text-gold'
+                      : 'text-ivory/80 hover:text-ivory'
+                    : houseActive || houseOpen
+                      ? 'font-medium text-chocolate'
+                      : 'text-taupe hover:text-chocolate'
                 }`}
               >
-                {l.label}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-gold transition-all duration-600 group-hover:w-full" />
+                <span>The House</span>
+                <ChevronDown
+                  className={`h-3 w-3 transition-transform duration-200 ${houseOpen ? 'rotate-180' : ''}`}
+                  strokeWidth={1.6}
+                />
+                <span
+                  className={`absolute -bottom-1.5 left-0 h-px bg-gold transition-all duration-300 ${
+                    houseActive ? 'w-full' : 'w-0'
+                  }`}
+                />
               </button>
-            ))}
+
+              <div
+                role="menu"
+                className={`absolute left-0 top-full z-50 mt-3 min-w-[180px] border border-chocolate/15 bg-ivory py-1.5 shadow-xl transition-all duration-200 ${
+                  houseOpen
+                    ? 'pointer-events-auto translate-y-0 opacity-100'
+                    : 'pointer-events-none -translate-y-1 opacity-0'
+                }`}
+              >
+                {HOUSE_DROPDOWN_LINKS.map((item) => {
+                  const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      role="menuitem"
+                      onClick={() => setHouseOpen(false)}
+                      className={`block px-5 py-2.5 text-[10px] uppercase tracking-luxe transition-colors ${
+                        active
+                          ? 'bg-beige font-medium text-chocolate'
+                          : 'text-chocolate/80 hover:bg-beige/70 hover:text-chocolate'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
           </div>
 
-          {/* CTA button */}
-          <button
-            onClick={() => go('consultation')}
-            className={`hidden items-center gap-3 border px-6 py-3 text-[10px] uppercase tracking-luxe transition-all duration-600 lg:inline-flex ${
-              scrolled
-                ? 'border-ink/15 text-ink hover:border-gold hover:bg-ink hover:text-ivory'
-                : 'border-ivory/20 text-ivory hover:border-gold hover:bg-gold hover:text-ink'
-            }`}
-            data-cursor="Book"
-          >
-            Book Appointment
-          </button>
+          {/* Primary CTA & Store Bag */}
+          <div className="hidden items-center gap-3 lg:flex">
+            <NavStoreCartTrigger useLightText={useLightText} />
+            <Link
+              href="/appointments"
+              className={`border px-5 py-2.5 text-[10px] uppercase tracking-luxe transition-all duration-300 ${useLightText
+                ? 'border-gold/70 bg-chocolate/70 text-ivory hover:bg-gold hover:text-chocolate-deep'
+                : 'border-chocolate bg-chocolate text-ivory hover:border-chocolate-deep hover:bg-chocolate-deep'
+                }`}
+            >
+              Book Private Appointment
+            </Link>
+          </div>
 
-          {/* Mobile hamburger */}
+          {/* Mobile Toggle */}
           <button
+            type="button"
             onClick={() => setOpen((v) => !v)}
-            className="flex flex-col gap-1.5 lg:hidden"
-            aria-label="Toggle menu"
+            className={`inline-flex h-10 w-10 items-center justify-center border transition-colors lg:hidden ${useLightText
+              ? 'border-ivory/25 text-ivory'
+              : 'border-chocolate/20 text-chocolate'
+              }`}
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={open}
           >
-            <span
-              className={`h-px w-7 transition-all duration-500 ${
-                open ? 'translate-y-[5px] rotate-45 bg-ivory' : scrolled ? 'bg-ink' : 'bg-ivory'
-              }`}
-            />
-            <span
-              className={`h-px w-7 transition-all duration-500 ${
-                open ? 'opacity-0' : scrolled ? 'bg-ink' : 'bg-ivory'
-              }`}
-            />
-            <span
-              className={`h-px w-7 transition-all duration-500 ${
-                open ? '-translate-y-[5px] -rotate-45 bg-ivory' : scrolled ? 'bg-ink' : 'bg-ivory'
-              }`}
-            />
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </nav>
-      </motion.header>
+      </header>
 
-      {/* Mobile menu */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ clipPath: 'inset(0 0 100% 0)' }}
-            animate={{ clipPath: 'inset(0 0 0% 0)' }}
-            exit={{ clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[400] flex flex-col justify-center gap-3 bg-ink px-8 lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-chocolate px-6 pb-10 pt-28 text-ivory lg:hidden"
           >
-            {/* Monogram */}
-            <div className="absolute left-8 top-8">
-              <div className="flex h-10 w-10 items-center justify-center border border-ivory/20">
-                <span className="font-serif text-sm text-ivory">VB</span>
-              </div>
+            <div className="flex flex-col">
+              {[{ label: 'Home', href: '/' }, ...NAV_LINKS, ...HOUSE_DROPDOWN_LINKS].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="border-b border-ivory/10 py-3.5 font-serif text-2xl font-light text-ivory transition-colors hover:text-gold"
+                >
+                  {item.label}
+                </Link>
+              ))}
             </div>
 
-            {LINKS.map((l, i) => (
-              <motion.button
-                key={l.id}
-                initial={{ opacity: 0, x: -40 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.15 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => go(l.id)}
-                className="border-b border-ivory/8 py-5 text-left font-serif text-3xl font-light text-ivory transition-colors hover:text-gold"
+            <div className="space-y-4">
+              <div className="flex justify-center">
+                <NavStoreCartTrigger useLightText />
+              </div>
+              <Link
+                href="/appointments"
+                onClick={() => setOpen(false)}
+                className="block w-full border border-gold bg-gold px-6 py-4 text-center text-[11px] uppercase tracking-luxe text-chocolate-deep"
               >
-                {l.label}
-              </motion.button>
-            ))}
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 }}
-              className="mt-10 text-[9px] uppercase tracking-luxe text-ivory/30"
-            >
-              Bespoke Tailor · Dubai · Est. 2009
-            </motion.div>
+                Book Private Appointment
+              </Link>
+              <p className="text-center text-[10px] uppercase tracking-luxe text-ivory/50">
+                Over 50 Years of Tailoring Heritage · Dubai &amp; Delhi
+              </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

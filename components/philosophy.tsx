@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { motion, useInView } from 'motion/react'
+import { useInView } from 'motion/react'
 import { FadeIn, ParallaxImage, RevealHeading } from './anim'
 
 /** Animated counter that counts up when in view */

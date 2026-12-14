@@ -1,11 +1,14 @@
 'use client'
 
 import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname()
+
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
 
@@ -33,6 +36,17 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       ;(window as unknown as { __lenis?: Lenis }).__lenis = undefined
     }
   }, [])
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const lenis = (window as unknown as { __lenis?: Lenis }).__lenis
+      if (lenis) {
+        lenis.resize()
+      }
+      ScrollTrigger.refresh()
+    })
+    return () => cancelAnimationFrame(id)
+  }, [pathname])
 
   return <>{children}</>
 }

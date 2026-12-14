@@ -7,9 +7,17 @@ __v0_jsx-dev-runtime.ts
 .vercel/
 
 # Environment variables
-.env*.local
+.env
+.env.*
+!.env.example
+
+# Local SQLite database & runtime data (keep static configurator.json tracked)
+/data/*
+!/data/configurator.json
+*.sqlite*
 
 # Common ignores
 node_modules
 .next/
 .DS_Store
+tsconfig.tsbuildinfo

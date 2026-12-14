@@ -1,44 +1,40 @@
-'use client'
-
-import { useCallback, useState } from 'react'
-import { SmoothScroll } from '@/components/smooth-scroll'
-import { CustomCursor } from '@/components/custom-cursor'
-import { Atmosphere } from '@/components/atmosphere'
-import { LoadingScreen } from '@/components/loading-screen'
-import { SiteNav } from '@/components/site-nav'
-import { Hero } from '@/components/hero'
-import { Philosophy } from '@/components/philosophy'
-import { CinematicInterlude } from '@/components/cinematic-interlude'
-import { SignatureGallery } from '@/components/signature-gallery'
-import { Materials } from '@/components/materials'
-import { BespokeJourney } from '@/components/bespoke-journey'
-import { AtelierInterlude } from '@/components/atelier-interlude'
-import { Experiences } from '@/components/experiences'
-import { Consultation } from '@/components/consultation'
+import type { Metadata } from 'next'
+import { listProducts } from '@/lib/db'
+import { listRackLooks } from '@/lib/rack-db'
 import { SiteFooter } from '@/components/site-footer'
+import { TheRack } from '@/components/rack/the-rack'
+import { HomeDualPathwaySections } from '@/components/home-runway-sections'
 
-export default function Page() {
-  const [ready, setReady] = useState(false)
-  const handleComplete = useCallback(() => setReady(true), [])
+export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: 'The Tailored Edit — Vanshika Babbar',
+  description:
+    'Browse bespoke looks curated by Vanshika Babbar. Discover a 50-year family tailoring heritage pairing Italian cloths with Indian hand-craftsmanship and personal styling in Dubai and Delhi.',
+  alternates: {
+    canonical: '/',
+  },
+}
+
+export default function HomePage() {
+  const products = listProducts()
+  const featured = products.filter((p) => p.isFeatured)
+  const rackLooks = listRackLooks(false)
 
   return (
-    <SmoothScroll>
-      <LoadingScreen onComplete={handleComplete} />
-      <CustomCursor />
-      <Atmosphere />
-      <SiteNav ready={ready} />
-      <main className="relative bg-ivory">
-        <Hero ready={ready} />
-        <Philosophy />
-        <CinematicInterlude />
-        <SignatureGallery />
-        <Materials />
-        <BespokeJourney />
-        <AtelierInterlude />
-        <Experiences />
-        <Consultation />
-        <SiteFooter />
+    <>
+      <main>
+        {/* SECTION 1 — HERO (Completely Untouched) */}
+        <TheRack looks={rackLooks} />
+
+        {/* SECTIONS 2–9 — Dual-Pathway Revenue Experience & Editorial Heritage */}
+        <HomeDualPathwaySections
+          products={featured.length > 0 ? featured : products}
+        />
       </main>
-    </SmoothScroll>
+
+      {/* SECTION 10 — FOOTER */}
+      <SiteFooter />
+    </>
   )
 }
