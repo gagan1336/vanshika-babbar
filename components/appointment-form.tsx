@@ -243,21 +243,21 @@ export function AppointmentForm({
   }
 
   const surfaceClass = isDossier
-    ? 'border border-[#dfd1c2] border-t-2 border-t-[#3d2419] bg-[#fdfbf8] p-7 shadow-[0_24px_60px_-34px_rgba(42,24,16,0.18)] sm:p-11'
+    ? 'border border-[#dfd1c2] border-t-2 border-t-[#3d2419] bg-[#fdfbf8] p-5 shadow-[0_24px_60px_-34px_rgba(42,24,16,0.18)] sm:p-11'
     : isRunway
-    ? 'border border-[#d6cfc3] bg-[#f5f1ea] p-7 sm:p-11 text-[#14110f]'
-    : 'border border-chocolate/15 bg-alabaster p-7 sm:p-11'
+    ? 'border border-[#d6cfc3] bg-[#f5f1ea] p-5 sm:p-11 text-[#14110f]'
+    : 'border border-chocolate/15 bg-alabaster p-5 sm:p-11'
 
   const dividerBorder = isRunway ? 'border-[#d6cfc3]' : 'border-[#e6dcd0]'
   const labelClass = isRunway
     ? 'text-[10px] uppercase tracking-[0.22em] text-[#6f675c]'
     : 'text-[10px] font-medium uppercase tracking-[0.22em] text-[#6d5447]'
   const inputClass = isRunway
-    ? 'mt-2 w-full border-0 border-b border-[#d6cfc3] bg-transparent py-2.5 text-[14px] text-[#14110f] placeholder:text-[#6f675c]/60 focus:border-[#14110f] focus:outline-none'
-    : 'mt-2 w-full border-b border-[#d9cbbd] bg-transparent py-2.5 text-[14.5px] text-[#3d2419] placeholder:text-[#85746a]/65 transition-colors focus:border-[#3d2419] focus:outline-none'
+    ? 'mt-2 w-full border-0 border-b border-[#d6cfc3] bg-transparent py-2.5 text-base text-[#14110f] placeholder:text-[#6f675c]/60 focus:border-[#14110f] focus:outline-none sm:text-[14px]'
+    : 'mt-2 w-full border-b border-[#d9cbbd] bg-transparent py-2.5 text-base text-[#3d2419] placeholder:text-[#85746a]/65 transition-colors focus:border-[#3d2419] focus:outline-none sm:text-[14.5px]'
   const selectClass = isRunway
-    ? 'mt-2 w-full border-0 border-b border-[#d6cfc3] bg-[#f5f1ea] py-2.5 text-[14px] text-[#14110f] focus:border-[#14110f] focus:outline-none'
-    : 'mt-2 w-full border-b border-[#d9cbbd] bg-[#fdfbf8] py-2.5 text-[14.5px] text-[#3d2419] transition-colors focus:border-[#3d2419] focus:outline-none'
+    ? 'mt-2 w-full border-0 border-b border-[#d6cfc3] bg-[#f5f1ea] py-2.5 text-base text-[#14110f] focus:border-[#14110f] focus:outline-none sm:text-[14px]'
+    : 'mt-2 w-full border-b border-[#d9cbbd] bg-[#fdfbf8] py-2.5 text-base text-[#3d2419] transition-colors focus:border-[#3d2419] focus:outline-none sm:text-[14.5px]'
 
   return (
     <form onSubmit={handleSubmit} className={surfaceClass}>

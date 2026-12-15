@@ -133,9 +133,9 @@ export function WhatsAppEnquiryButton({
           role="dialog"
           aria-modal="true"
           aria-label="WhatsApp Private Concierge"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-chocolate-deep/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-chocolate-deep/75 p-4 backdrop-blur-sm"
         >
-          <div className="relative w-full max-w-lg border border-gold/30 bg-ivory p-7 text-chocolate shadow-2xl sm:p-9">
+          <div className="relative max-h-[92dvh] w-full max-w-lg overflow-y-auto border border-gold/30 bg-ivory p-5 text-chocolate shadow-2xl sm:p-9">
             <button
               type="button"
               onClick={() => setOpen(false)}

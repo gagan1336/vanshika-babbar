@@ -83,7 +83,7 @@ function ZegnaLogoMark() {
       </svg>
       <span
         style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}
-        className="text-[22px] font-bold uppercase tracking-[0.28em] text-[#1C120E] leading-none"
+        className="text-[18px] font-bold uppercase tracking-[0.24em] text-[#1C120E] leading-none sm:text-[22px] sm:tracking-[0.28em]"
       >
         ZEGNA
       </span>
@@ -122,7 +122,7 @@ function LoroPianaLogoMark() {
       </svg>
       <span
         style={{ fontFamily: 'var(--font-pinyon), Georgia, cursive' }}
-        className="text-[32px] font-normal leading-[0.95] text-[#2A1810]"
+        className="text-[26px] font-normal leading-[0.95] text-[#2A1810] sm:text-[32px]"
       >
         Loro Piana
       </span>
@@ -161,7 +161,7 @@ function DormeuilLogoMark() {
       </svg>
       <span
         style={{ fontFamily: 'var(--font-cinzel), Georgia, serif' }}
-        className="text-[20px] font-semibold uppercase tracking-[0.26em] text-[#1C120E] leading-none"
+        className="text-[17px] font-semibold uppercase tracking-[0.22em] text-[#1C120E] leading-none sm:text-[20px] sm:tracking-[0.26em]"
       >
         DORMEUIL
       </span>
@@ -197,7 +197,7 @@ function HollandSherryLogoMark() {
       </svg>
       <span
         style={{ fontFamily: 'var(--font-cinzel), Georgia, serif' }}
-        className="text-[15.5px] font-semibold uppercase tracking-[0.16em] text-[#1C120E] leading-tight"
+        className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#1C120E] leading-tight sm:text-[15.5px] sm:tracking-[0.16em]"
       >
         HOLLAND &amp; SHERRY
       </span>

@@ -119,33 +119,33 @@ export function CollectionsClient({
         : []
 
   return (
-    <section className="py-12 md:py-16">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+    <section className="py-10 sm:py-12 md:py-16">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-12">
         {/* Flagship Release Showcase */}
         {showFlagshipSpotlight && flagshipProduct && (
-          <div className="mb-14 overflow-hidden border-2 border-[#3d2419]/25 bg-[#fdfbf8] shadow-[0_24px_60px_-34px_rgba(42,24,16,0.35)]">
+          <div className="mb-12 overflow-hidden border-2 border-[#3d2419]/25 bg-[#fdfbf8] shadow-[0_24px_60px_-34px_rgba(42,24,16,0.35)] sm:mb-14">
             <div className="grid lg:grid-cols-12">
               {/* Multi-Angle Photo Panel */}
-              <div className="bg-[#f3eae0] p-4 sm:p-6 lg:col-span-6">
-                <div className="grid grid-cols-12 gap-3">
+              <div className="bg-[#f3eae0] p-3.5 sm:p-6 lg:col-span-6">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
                   <Link
                     href={`/collections/${flagshipProduct.slug}`}
-                    className="group relative col-span-9 aspect-[3/4] overflow-hidden border border-[#3d2419]/15 bg-[#efe6da]"
+                    className="group relative aspect-[3/4] overflow-hidden border border-[#3d2419]/15 bg-[#efe6da] sm:col-span-9"
                   >
                     <img
                       src={flagshipGallery[flagshipImgIdx] || flagshipProduct.imageUrl}
                       alt={`${flagshipProduct.name} — ${FLAGSHIP_ANGLES[flagshipImgIdx] || 'View'}`}
                       className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
                     />
-                    <span className="absolute left-3.5 top-3.5 border border-[#d6b680]/60 bg-[#1c100b]/95 px-3 py-1 text-[9px] font-medium uppercase tracking-[0.22em] text-[#d6b680]">
+                    <span className="absolute left-3 top-3 border border-[#d6b680]/60 bg-[#1c100b]/95 px-2.5 py-1 text-[8.5px] font-medium uppercase tracking-[0.18em] text-[#d6b680] sm:left-3.5 sm:top-3.5 sm:px-3 sm:text-[9px] sm:tracking-[0.22em]">
                       Flagship Release · Current Mill Allocation
                     </span>
-                    <span className="absolute bottom-3.5 right-3.5 bg-[#faf7f2]/92 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-[#3d2419]">
+                    <span className="absolute bottom-3 right-3 bg-[#faf7f2]/92 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-[#3d2419] sm:bottom-3.5 sm:right-3.5">
                       {FLAGSHIP_ANGLES[flagshipImgIdx] || `Angle ${flagshipImgIdx + 1}`}
                     </span>
                   </Link>
 
-                  <div className="col-span-3 flex flex-col gap-3">
+                  <div className="grid grid-cols-3 gap-2.5 sm:col-span-3 sm:flex sm:flex-col sm:gap-3">
                     {flagshipGallery.map((imgSrc, idx) => {
                       const active = flagshipImgIdx === idx
                       return (
@@ -154,7 +154,7 @@ export function CollectionsClient({
                           type="button"
                           onClick={() => setFlagshipImgIdx(idx)}
                           aria-label={`View ${FLAGSHIP_ANGLES[idx] || `angle ${idx + 1}`}`}
-                          className={`group relative flex-1 overflow-hidden border bg-[#efe6da] transition-all ${
+                          className={`group relative aspect-[3/4] overflow-hidden border bg-[#efe6da] transition-all sm:aspect-auto sm:flex-1 ${
                             active
                               ? 'border-[#3d2419] ring-1 ring-[#3d2419]'
                               : 'border-[#dfd1c2] opacity-75 hover:opacity-100'
@@ -176,7 +176,7 @@ export function CollectionsClient({
               </div>
 
               {/* Persuasive Conversion Column */}
-              <div className="flex flex-col justify-between border-t border-[#dfd1c2] p-7 sm:p-10 lg:col-span-6 lg:border-l lg:border-t-0">
+              <div className="flex flex-col justify-between border-t border-[#dfd1c2] p-5 sm:p-8 lg:col-span-6 lg:border-l lg:border-t-0 lg:p-10">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-medium uppercase tracking-[0.24em] text-[#a57c45]">
                     <span>Signature Commission · 6×2 Double-Breasted</span>
@@ -226,7 +226,7 @@ export function CollectionsClient({
 
                 <div className="mt-7 space-y-4 border-t border-[#dfd1c2] pt-6">
                   <div>
-                    <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#6d5447]">
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] text-[#6d5447] sm:tracking-[0.2em]">
                       <span>Quick Reserve Base Size</span>
                       <Link
                         href={`/collections/${flagshipProduct.slug}`}
@@ -284,7 +284,7 @@ export function CollectionsClient({
         )}
 
         {/* Quick Category Tabs */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-6 flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-center">
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Suit collections filter">
             {categories.map((cat) => {
               const active = selectedCategory === cat
@@ -295,7 +295,7 @@ export function CollectionsClient({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`border px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] transition-colors ${
+                  className={`border px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.18em] transition-colors sm:px-4 sm:tracking-[0.2em] ${
                     active
                       ? 'border-[#3d2419] bg-[#3d2419] text-[#faf7f2]'
                       : 'border-[#dfd1c2] bg-[#fdfbf8] text-[#5c4337] hover:border-[#3d2419] hover:text-[#3d2419]'
@@ -310,7 +310,7 @@ export function CollectionsClient({
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="inline-flex items-center gap-2 border border-[#3d2419] bg-[#3d2419] px-5 py-2.5 text-[10px] uppercase tracking-[0.22em] text-[#faf7f2] transition-colors hover:border-[#2a1810] hover:bg-[#2a1810]"
+            className="inline-flex items-center justify-center gap-2 border border-[#3d2419] bg-[#3d2419] px-5 py-2.5 text-[10px] uppercase tracking-[0.22em] text-[#faf7f2] transition-colors hover:border-[#2a1810] hover:bg-[#2a1810]"
           >
             <ShoppingBag className="h-3.5 w-3.5 text-[#d6b680]" strokeWidth={1.5} />
             <span>Store Bag ({bagCount})</span>
@@ -472,7 +472,7 @@ export function CollectionsClient({
                     )}
                   </Link>
 
-                  <div className="flex flex-1 flex-col justify-between border-t border-[#3d2419]/10 p-6">
+                  <div className="flex flex-1 flex-col justify-between border-t border-[#3d2419]/10 p-5 sm:p-6">
                     <div>
                       <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.22em] text-[#a57c45]">
                         <span>{item.isBlackLabel ? 'Black Label' : item.collectionName}</span>

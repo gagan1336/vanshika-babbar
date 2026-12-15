@@ -736,15 +736,15 @@ export function SpatialMixDock({
           {/* 1. FABRIC TAB */}
           {activeTab === 'cloth' && (
             <>
-              <div className="flex items-center gap-2">
-                <div className="relative flex-1">
+              <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+                <div className="relative min-w-0 flex-1">
                   <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--muted)]" />
                   <input
                     type="text"
                     value={fabricSearch}
                     onChange={(e) => setFabricSearch(e.target.value)}
                     placeholder="Search fabrics by name or properties"
-                    className="h-10 w-full rounded-[10px] border border-[var(--line-strong)] bg-white pl-8 pr-3 text-[12px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--ink)] focus:outline-none"
+                    className="h-10 w-full rounded-[10px] border border-[var(--line-strong)] bg-white pl-8 pr-3 text-base text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--ink)] focus:outline-none sm:text-[12px]"
                   />
                 </div>
                 <button
@@ -807,7 +807,7 @@ export function SpatialMixDock({
                 </div>
               )}
 
-              <div className="mt-5 grid grid-cols-3 gap-x-3 gap-y-5">
+              <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-5 min-[400px]:grid-cols-3">
                 {filteredFabrics.map((fab) => {
                   const active = fab.id === design.fabricId
                   const totalWithGarment =
@@ -970,7 +970,7 @@ export function SpatialMixDock({
                       role="radiogroup"
                       aria-label="Contrast trouser cloth"
                       onKeyDown={handleRadioGroupKeyDown}
-                      className="grid grid-cols-6 gap-2"
+                      className="grid grid-cols-3 gap-2 min-[380px]:grid-cols-6"
                     >
                       {TROUSER_CONTRAST_SWATCHES.filter((t) => t.id !== 'match').map((tc) => {
                         const active = trouserContrast === tc.id
@@ -1489,7 +1489,7 @@ export function SpatialMixDock({
                     onVisualChange('full')
                   }}
                   placeholder="Write any bespoke tailoring comments or special requests..."
-                  className="w-full rounded-[10px] border border-[var(--line-strong)] bg-white px-3 py-2 text-[13px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--ink)] focus:outline-none"
+                  className="w-full rounded-[10px] border border-[var(--line-strong)] bg-white px-3 py-2 text-base text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--ink)] focus:outline-none sm:text-[13px]"
                 />
                 <span className="block text-right text-[11px] text-[var(--muted)]">
                   {design.personalisation.interiorNote.length}/500
@@ -1601,7 +1601,7 @@ export function SpatialMixDock({
                                 )
                                 onVisualChange('full')
                               }}
-                              className="w-full rounded-[10px] border border-[var(--line-strong)] bg-white px-2.5 py-2 text-[12px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
+                              className="w-full rounded-[10px] border border-[var(--line-strong)] bg-white px-2.5 py-2 text-base text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none sm:text-[12px]"
                             />
                           </label>
                         ))}
@@ -1640,7 +1640,7 @@ export function SpatialMixDock({
                                 )
                                 onVisualChange('full')
                               }}
-                              className="w-full rounded-[10px] border border-[var(--line-strong)] bg-white px-2.5 py-2 text-[12px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
+                              className="w-full rounded-[10px] border border-[var(--line-strong)] bg-white px-2.5 py-2 text-base text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none sm:text-[12px]"
                             />
                           </label>
                         ))}
@@ -1708,6 +1708,37 @@ export function SpatialMixDock({
               </div>
             </>
           )}
+        </div>
+        {/* Mobile Dock Footer Bar so Buy Suit + Final Cost stay reachable above fold without covering options */}
+        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--line)] bg-[#F3EEE7] px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] md:hidden">
+          <div className="min-w-0">
+            <span className="block truncate text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+              {activeGarment?.name || '2-Piece Suit'}
+            </span>
+            <span className="block font-serif text-lg font-medium leading-tight text-[var(--ink)] [font-variant-numeric:lining-nums_tabular-nums]">
+              {formatAtelierPrice(pricing.totalInr, pricing.totalAed, currency)}
+            </span>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                addToCompare(`${activeGarment?.name} (${activeFabric?.pattern})`)
+                onOpenCompare()
+              }}
+              aria-label="Compare looks"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line-strong)] bg-white text-[var(--ink)]"
+            >
+              <Columns3 className="h-4 w-4" strokeWidth={1.6} />
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenCheckout('cart')}
+              className="inline-flex h-9 items-center justify-center rounded-full bg-[var(--ink)] px-5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FBF9F6]"
+            >
+              Buy Suit
+            </button>
+          </div>
         </div>
       </div>
     </aside>

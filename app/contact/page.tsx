@@ -18,13 +18,13 @@ export default function ContactPage() {
   return (
     <>
       <SiteNav />
-      <main className="pt-24">
-        <section className="bg-chocolate py-20 text-ivory sm:py-24">
-          <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
+      <main className="pt-18 sm:pt-24">
+        <section className="bg-chocolate py-14 text-ivory sm:py-24">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
             <span className="text-[10px] uppercase tracking-luxe text-gold">
               Client Correspondence
             </span>
-            <h1 className="mt-4 max-w-4xl font-serif text-5xl font-light leading-[0.98] text-ivory sm:text-6xl">
+            <h1 className="mt-4 max-w-4xl font-serif text-4xl font-light leading-[1.02] text-ivory sm:text-6xl">
               Direct Atelier Contact{' '}
               <span className="italic text-gold-light">&amp; Private Enquiries</span>
             </h1>

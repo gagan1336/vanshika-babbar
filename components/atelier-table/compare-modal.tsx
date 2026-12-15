@@ -37,13 +37,13 @@ export function CompareModal({
       aria-label="Compare Saved Bespoke Designs"
       className="fixed inset-0 z-[120] overflow-y-auto bg-chocolate-deep/85 p-4 backdrop-blur-sm sm:p-8"
     >
-      <div className="mx-auto my-6 max-w-6xl border border-gold/35 bg-chocolate p-6 text-ivory shadow-2xl sm:p-10">
+      <div className="mx-auto my-4 max-w-6xl border border-gold/35 bg-chocolate p-4 text-ivory shadow-2xl sm:my-6 sm:p-10">
         <div className="flex items-start justify-between gap-4 border-b border-ivory/15 pb-5">
           <div>
             <span className="text-[10px] uppercase tracking-luxe text-gold">
               Side-by-Side Comparison ({compareSlots.length} / 3)
             </span>
-            <h2 className="mt-1 font-serif text-3xl font-light text-ivory">
+            <h2 className="mt-1 font-serif text-2xl font-light text-ivory sm:text-3xl">
               Compare Your Saved Commissions
             </h2>
           </div>
@@ -88,7 +88,7 @@ export function CompareModal({
               </div>
             )}
 
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {compareSlots.map((slot, idx) => {
                 const fab = fabrics.find((f) => f.id === slot.design.fabricId)
                 const gar = garments.find((g) => g.code === slot.design.garment)

@@ -59,15 +59,15 @@ export default async function AppointmentsPage({
       <SiteNav darkHero />
       <main className="min-h-screen bg-[#faf7f2] text-[#3d2419]">
         {/* Deep Chocolate Architectural Hero */}
-        <section className="border-b border-[#c19a5b]/25 bg-[#1b0f0a] pb-20 pt-32 text-[#faf7f2] md:pb-24 md:pt-40">
-          <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 md:px-12 lg:grid-cols-12 lg:gap-16">
+        <section className="border-b border-[#c19a5b]/25 bg-[#1b0f0a] pb-14 pt-28 text-[#faf7f2] sm:pb-20 sm:pt-32 md:pb-24 md:pt-40">
+          <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 sm:px-6 md:px-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-3.5 text-[10px] font-medium uppercase tracking-[0.3em] text-[#d6b680]">
+              <div className="flex items-center gap-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#d6b680] sm:tracking-[0.3em]">
                 <span className="inline-block h-px w-8 bg-[#c19a5b]/70" />
                 <span>Private Visiting Atelier · Dubai &amp; New Delhi</span>
               </div>
 
-              <h1 className="mt-6 font-serif text-[clamp(2.55rem,5.2vw,4.6rem)] font-light leading-[1.03] text-[#faf7f2]">
+              <h1 className="mt-6 font-serif text-[clamp(2.25rem,5.2vw,4.6rem)] font-light leading-[1.05] text-[#faf7f2]">
                 Some Suits Are Better{' '}
                 <span className="block italic text-[#d6b680]">Made Around You.</span>
               </h1>
@@ -174,7 +174,7 @@ export default async function AppointmentsPage({
 
               <div className="divide-y divide-[#dfd1c2] border-y border-[#dfd1c2]">
                 <div className="py-6">
-                  <div className="flex items-baseline justify-between gap-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 gap-x-4">
                     <h3 className="font-serif text-2xl font-normal text-[#3d2419]">
                       Dubai Doorstep Tailoring
                     </h3>
@@ -193,7 +193,7 @@ export default async function AppointmentsPage({
                 </div>
 
                 <div className="py-6">
-                  <div className="flex items-baseline justify-between gap-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 gap-x-4">
                     <h3 className="font-serif text-2xl font-normal text-[#3d2419]">
                       New Delhi Doorstep Tailoring
                     </h3>

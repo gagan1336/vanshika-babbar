@@ -19,14 +19,14 @@ export default function AboutPage() {
   return (
     <>
       <SiteNav />
-      <main className="pt-24">
+      <main className="pt-18 sm:pt-24">
         {/* Editorial Header */}
-        <section className="bg-chocolate py-20 text-ivory sm:py-28">
-          <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
+        <section className="bg-chocolate py-14 text-ivory sm:py-24">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
             <span className="text-[10px] uppercase tracking-luxe text-gold">
               The House · Over 50 Years of Legacy
             </span>
-            <h1 className="mt-5 max-w-4xl font-serif text-5xl font-light leading-[0.98] text-ivory sm:text-6xl lg:text-7xl">
+            <h1 className="mt-5 max-w-4xl font-serif text-4xl font-light leading-[1.02] text-ivory sm:text-6xl lg:text-7xl">
               A family legacy of over half a century,{' '}
               <span className="italic text-gold-light">carried into the contemporary world.</span>
             </h1>
@@ -81,7 +81,7 @@ export default function AboutPage() {
         <section className="border-y border-chocolate/10 bg-beige/50 py-24 sm:py-32">
           <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
-              <EditorialReveal className="border border-chocolate/12 bg-alabaster p-8 sm:p-12">
+              <EditorialReveal className="border border-chocolate/12 bg-alabaster p-5 sm:p-10 md:p-12">
                 <span className="text-[10px] uppercase tracking-luxe text-gold">
                   01 · Textile Provenance
                 </span>
@@ -105,7 +105,7 @@ export default function AboutPage() {
 
               <EditorialReveal
                 delay={0.1}
-                className="border border-chocolate/12 bg-alabaster p-8 sm:p-12"
+                className="border border-chocolate/12 bg-alabaster p-5 sm:p-10 md:p-12"
               >
                 <span className="text-[10px] uppercase tracking-luxe text-gold">
                   02 · Sartorial Execution

@@ -7,7 +7,13 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown, Menu, ShoppingBag, X } from 'lucide-react'
 import { useStoreCartStore } from '@/lib/use-store-cart'
 
-function NavStoreCartTrigger({ useLightText }: { useLightText: boolean }) {
+function NavStoreCartTrigger({
+  useLightText,
+  compact = false,
+}: {
+  useLightText: boolean
+  compact?: boolean
+}) {
   const [hydrated, setHydrated] = useState(false)
   const items = useStoreCartStore((s) => s.items)
   const setCartOpen = useStoreCartStore((s) => s.setCartOpen)
@@ -23,14 +29,16 @@ function NavStoreCartTrigger({ useLightText }: { useLightText: boolean }) {
       type="button"
       onClick={() => setCartOpen(true)}
       aria-label={`Open store shopping bag (${count} items)`}
-      className={`inline-flex items-center gap-2 border px-3.5 py-2.5 text-[10px] uppercase tracking-luxe transition-all duration-300 ${
+      className={`inline-flex items-center gap-1.5 border text-[10px] uppercase tracking-luxe transition-all duration-300 ${
+        compact ? 'h-10 px-3' : 'gap-2 px-3.5 py-2.5'
+      } ${
         useLightText
           ? 'border-ivory/35 text-ivory hover:border-gold hover:text-gold'
           : 'border-sand-line text-chocolate hover:border-chocolate'
       }`}
     >
-      <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.5} />
-      <span>Bag{count > 0 ? ` (${count})` : ''}</span>
+      <ShoppingBag className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
+      <span>{compact ? (count > 0 ? count : 'Bag') : `Bag${count > 0 ? ` (${count})` : ''}`}</span>
     </button>
   )
 }
@@ -118,27 +126,27 @@ export function SiteNav({ darkHero = false }: { darkHero?: boolean }) {
       >
         <nav
           aria-label="Primary Navigation"
-          className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4 sm:px-10 md:py-5"
+          className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3.5 sm:px-10 md:py-5"
         >
           {/* Monogram & House Title */}
-          <Link href="/" className="group flex items-center gap-3.5 focus:outline-none">
+          <Link href="/" className="group flex min-w-0 items-center gap-2.5 focus:outline-none sm:gap-3.5">
             <div
-              className={`flex h-10 w-10 items-center justify-center border transition-colors duration-300 ${useLightText
+              className={`flex h-9 w-9 shrink-0 items-center justify-center border transition-colors duration-300 sm:h-10 sm:w-10 ${useLightText
                 ? 'border-gold/60 bg-chocolate-deep/80 text-ivory group-hover:border-gold'
                 : 'border-chocolate bg-chocolate text-ivory group-hover:border-gold group-hover:bg-chocolate-deep'
                 }`}
             >
-              <span className="font-serif text-sm tracking-wider">VB</span>
+              <span className="font-serif text-xs tracking-wider sm:text-sm">VB</span>
             </div>
-            <div className="flex flex-col leading-none">
+            <div className="flex min-w-0 flex-col leading-none">
               <span
-                className={`font-serif text-lg tracking-wide transition-colors duration-300 sm:text-xl ${useLightText ? 'text-ivory' : 'text-chocolate'
+                className={`truncate font-serif text-base tracking-wide transition-colors duration-300 sm:text-xl ${useLightText ? 'text-ivory' : 'text-chocolate'
                   }`}
               >
                 Vanshika Babbar
               </span>
               <span
-                className={`mt-1 text-[9px] uppercase tracking-luxe transition-colors duration-300 ${useLightText ? 'text-ivory/65' : 'text-taupe'
+                className={`mt-1 truncate text-[8.5px] uppercase tracking-[0.2em] transition-colors duration-300 sm:text-[9px] sm:tracking-luxe ${useLightText ? 'text-ivory/65' : 'text-taupe'
                   }`}
               >
                 Dubai · Delhi
@@ -251,23 +259,26 @@ export function SiteNav({ darkHero = false }: { darkHero?: boolean }) {
             </Link>
           </div>
 
-          {/* Mobile Toggle */}
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            className={`inline-flex h-10 w-10 items-center justify-center border transition-colors lg:hidden ${useLightText
-              ? 'border-ivory/25 text-ivory'
-              : 'border-chocolate/20 text-chocolate'
-              }`}
-            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={open}
-          >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+          {/* Mobile & Tablet Quick Controls */}
+          <div className="flex shrink-0 items-center gap-2 lg:hidden">
+            <NavStoreCartTrigger useLightText={useLightText} compact />
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              className={`inline-flex h-10 w-10 items-center justify-center border transition-colors ${useLightText
+                ? 'border-ivory/25 text-ivory'
+                : 'border-chocolate/20 text-chocolate'
+                }`}
+              aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={open}
+            >
+              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </nav>
       </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -275,7 +286,7 @@ export function SiteNav({ darkHero = false }: { darkHero?: boolean }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-chocolate px-6 pb-10 pt-28 text-ivory lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between gap-6 overflow-y-auto bg-chocolate px-6 pb-8 pt-24 text-ivory sm:px-10 sm:pt-28 lg:hidden"
           >
             <div className="flex flex-col">
               {[{ label: 'Home', href: '/' }, ...NAV_LINKS, ...HOUSE_DROPDOWN_LINKS].map((item) => (
@@ -283,21 +294,21 @@ export function SiteNav({ darkHero = false }: { darkHero?: boolean }) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="border-b border-ivory/10 py-3.5 font-serif text-2xl font-light text-ivory transition-colors hover:text-gold"
+                  className="border-b border-ivory/10 py-3 font-serif text-xl font-light text-ivory transition-colors hover:text-gold sm:py-3.5 sm:text-2xl"
                 >
                   {item.label}
                 </Link>
               ))}
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               <div className="flex justify-center">
                 <NavStoreCartTrigger useLightText />
               </div>
               <Link
                 href="/appointments"
                 onClick={() => setOpen(false)}
-                className="block w-full border border-gold bg-gold px-6 py-4 text-center text-[11px] uppercase tracking-luxe text-chocolate-deep"
+                className="block w-full border border-gold bg-gold px-6 py-3.5 text-center text-[11px] uppercase tracking-luxe text-chocolate-deep"
               >
                 Book Private Appointment
               </Link>

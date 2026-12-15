@@ -588,10 +588,20 @@ export function SpatialAtelierShell({
       const isPhone = W <= 767
       const hasDockShift = W >= 1080 && dockOpenRef.current
 
+      const effW = hasDockShift
+        ? W - 420
+        : !isPhone && dockOpenRef.current
+          ? Math.max(320, W - Math.min(370, Math.max(310, W * 0.42)))
+          : W
       const root = rootRef.current
       if (root) {
-        const availW = hasDockShift ? W - 420 : W
-        const cw = isPhone ? Math.min(0.3 * W, 170) : Math.min(0.16 * availW, 0.26 * H)
+        const cw = isPhone
+          ? dockOpenRef.current
+            ? Math.min(0.21 * W, 108)
+            : Math.min(0.28 * W, 152)
+          : !hasDockShift && dockOpenRef.current
+            ? Math.min(0.16 * effW, 0.21 * H)
+            : Math.min(0.16 * effW, 0.26 * H)
         root.style.setProperty('--CW', `${cw.toFixed(1)}px`)
       }
 
@@ -609,7 +619,6 @@ export function SpatialAtelierShell({
       st.sx += (st.px - st.sx) * 0.06
       st.sy += (st.py - st.sy) * 0.06
 
-      const effW = hasDockShift ? W - 420 : W
       const xsTable = isPhone
         ? [0, 0.36 * effW, 0.5 * effW, 0.56 * effW, 0.6 * effW, 0.62 * effW]
         : [0, 0.21 * effW, 0.34 * effW, 0.42 * effW, 0.48 * effW, 0.51 * effW]
@@ -979,7 +988,7 @@ export function SpatialAtelierShell({
             <span>Bag{bagCount > 0 ? ` (${bagCount})` : ''}</span>
           </button>
           <span className="vf-top-sep hidden sm:block" />
-          <Link href="/collections" className="vf-top-link hidden sm:inline-flex">
+          <Link href="/collections" className="vf-top-link">
             Store
           </Link>
         </div>

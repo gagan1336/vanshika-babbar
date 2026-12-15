@@ -282,7 +282,7 @@ export function FitCheckoutModal({
       onClick={(e) => {
         if (e.target === backdropRef.current) onClose()
       }}
-      className="vf-om-backdrop p-4 sm:p-6"
+      className="vf-om-backdrop p-0 sm:p-4 md:p-6"
     >
       <div
         ref={dialogRef}
@@ -493,7 +493,7 @@ export function FitCheckoutModal({
                             role="radio"
                             aria-checked={isActive}
                             onClick={() => setTab(opt.id)}
-                            className={`relative z-10 flex items-center justify-center whitespace-nowrap rounded-[6px] px-2 text-[13px] font-medium transition-colors ${
+                            className={`relative z-10 flex items-center justify-center whitespace-nowrap rounded-[6px] px-1.5 text-[11.5px] font-medium transition-colors sm:px-2 sm:text-[13px] ${
                               isActive
                                 ? 'text-[var(--ink)]'
                                 : 'text-[var(--muted)] hover:text-[var(--ink-2)]'
@@ -530,7 +530,7 @@ export function FitCheckoutModal({
                                 onClick={() =>
                                   updateDesign((p) => ({ ...p, fitMethod: fm.id }), garments, fabrics)
                                 }
-                                className={`rounded-[8px] border px-3 py-2 text-[12px] font-medium transition-colors ${
+                                className={`rounded-[8px] border px-2 py-2 text-[11px] font-medium transition-colors sm:px-3 sm:text-[12px] ${
                                   selected
                                     ? 'border-[var(--ink)] bg-[var(--ink)] text-white'
                                     : 'border-[var(--line-strong)] bg-white text-[var(--ink-2)] hover:border-[var(--ink)]'
@@ -606,7 +606,7 @@ export function FitCheckoutModal({
                                         placeholder={
                                           design.measurements.unit === 'cm' ? mf.hintCm : mf.hintIn
                                         }
-                                        className="mt-0.5 h-8 w-full rounded-[6px] border border-[var(--line-strong)] bg-white px-2 text-[12px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
+                                        className="mt-0.5 h-9 w-full rounded-[6px] border border-[var(--line-strong)] bg-white px-2 text-base text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none sm:h-8 sm:text-[12px]"
                                       />
                                     </label>
                                   ))}
@@ -645,7 +645,7 @@ export function FitCheckoutModal({
                                         placeholder={
                                           design.measurements.unit === 'cm' ? mf.hintCm : mf.hintIn
                                         }
-                                        className="mt-0.5 h-8 w-full rounded-[6px] border border-[var(--line-strong)] bg-white px-2 text-[12px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
+                                        className="mt-0.5 h-9 w-full rounded-[6px] border border-[var(--line-strong)] bg-white px-2 text-base text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none sm:h-8 sm:text-[12px]"
                                       />
                                     </label>
                                   ))}
@@ -714,7 +714,7 @@ export function FitCheckoutModal({
                           onChange={(e) => setClientName(e.target.value)}
                           onBlur={() => setTouched((t) => ({ ...t, name: true }))}
                           placeholder="Your name"
-                          className="h-10 w-full border-b border-[var(--line-strong)] bg-transparent text-[14px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-b-[1.5px] focus:border-[var(--gold)] focus:outline-none"
+                          className="h-10 w-full border-b border-[var(--line-strong)] bg-transparent text-base text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-b-[1.5px] focus:border-[var(--gold)] focus:outline-none sm:text-[14px]"
                         />
                         {nameError && (
                           <p className="mt-1 text-[11px] text-[var(--err)]">{nameError}</p>
@@ -740,7 +740,7 @@ export function FitCheckoutModal({
                             onChange={(e) => setClientPhone(e.target.value)}
                             onBlur={() => setTouched((t) => ({ ...t, phone: true }))}
                             placeholder={location === 'Dubai' ? '50 123 4567' : '98100 12345'}
-                            className="h-full w-full bg-transparent text-[14px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none"
+                            className="h-full w-full bg-transparent text-base text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none sm:text-[14px]"
                           />
                         </div>
                         {phoneError && (
@@ -763,7 +763,7 @@ export function FitCheckoutModal({
                           onChange={(e) => setClientEmail(e.target.value)}
                           onBlur={() => setTouched((t) => ({ ...t, email: true }))}
                           placeholder="name@domain.com"
-                          className="h-10 w-full border-b border-[var(--line-strong)] bg-transparent text-[14px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-b-[1.5px] focus:border-[var(--gold)] focus:outline-none"
+                          className="h-10 w-full border-b border-[var(--line-strong)] bg-transparent text-base text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-b-[1.5px] focus:border-[var(--gold)] focus:outline-none sm:text-[14px]"
                         />
                         {emailError && (
                           <p className="mt-1 text-[11px] text-[var(--err)]">{emailError}</p>
@@ -807,7 +807,7 @@ export function FitCheckoutModal({
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Event date, group size, or tailoring preference..."
-                        className="h-10 w-full border-b border-[var(--line-strong)] bg-transparent text-[14px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-b-[1.5px] focus:border-[var(--gold)] focus:outline-none"
+                        className="h-10 w-full border-b border-[var(--line-strong)] bg-transparent text-base text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-b-[1.5px] focus:border-[var(--gold)] focus:outline-none sm:text-[14px]"
                       />
                     </div>
 
@@ -816,7 +816,7 @@ export function FitCheckoutModal({
                 </div>
 
                 {/* Sticky Bottom Primary Action */}
-                <div className="shrink-0 border-t border-[var(--line)] bg-[var(--panel)] px-5 pb-4 pt-3.5 md:border-t-0 md:px-9 md:pb-6 md:pt-3 lg:px-10">
+                <div className="shrink-0 border-t border-[var(--line)] bg-[var(--panel)] px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3.5 md:border-t-0 md:px-9 md:pb-6 md:pt-3 lg:px-10">
                   <button
                     type="submit"
                     disabled={!isFormValid || submitting}

@@ -97,7 +97,7 @@ export function BlackLabelPricingModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#180d09]/75 px-4 py-8 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#180d09]/75 px-4 py-6 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -109,7 +109,7 @@ export function BlackLabelPricingModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby="black-label-modal-title"
-            className="relative w-full max-w-lg border border-[#c19a5b]/45 bg-[#faf7f2] p-7 text-[#3d2419] shadow-2xl sm:p-9"
+            className="relative max-h-[92dvh] w-full max-w-lg overflow-y-auto border border-[#c19a5b]/45 bg-[#faf7f2] p-5 text-[#3d2419] shadow-2xl sm:p-9"
           >
             <button
               type="button"

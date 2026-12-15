@@ -121,13 +121,13 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
   const activeIdx = Math.max(0, gallery.indexOf(activeImage))
 
   return (
-    <div className="bg-[#faf7f2] pb-28 pt-24 text-[#3d2419]">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+    <div className="bg-[#faf7f2] pb-28 pt-20 text-[#3d2419] sm:pt-24">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-12">
         {/* Breadcrumb & Bag */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#dfd1c2] pb-5">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#dfd1c2] pb-4 sm:mb-8 sm:gap-4 sm:pb-5">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#6d5447]"
+            className="flex min-w-0 flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-[#6d5447] sm:text-[11px] sm:tracking-[0.2em]"
           >
             <Link href="/collections" className="inline-flex items-center gap-1.5 text-[#3d2419] hover:text-[#a57c45]">
               <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -168,7 +168,7 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
               </button>
 
               <span
-                className={`pointer-events-none absolute left-5 top-5 border px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] ${
+                className={`pointer-events-none absolute left-3 top-3 border px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] sm:left-5 sm:top-5 sm:px-3.5 sm:py-1.5 sm:text-[10px] sm:tracking-[0.22em] ${
                   product.isBlackLabel
                     ? 'border-[#d6b680]/60 bg-[#180d09] text-[#d6b680]'
                     : 'border-[#c19a5b]/50 bg-[#1c100b]/95 text-[#d6b680]'
@@ -184,7 +184,7 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
-                className="absolute bottom-5 right-5 inline-flex items-center gap-2 border border-[#dfd1c2] bg-[#faf7f2]/95 px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[#3d2419] shadow-sm transition-colors hover:border-[#3d2419] hover:bg-[#3d2419] hover:text-[#faf7f2]"
+                className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 border border-[#dfd1c2] bg-[#faf7f2]/95 px-2.5 py-1.5 text-[9px] font-medium uppercase tracking-[0.16em] text-[#3d2419] shadow-sm transition-colors hover:border-[#3d2419] hover:bg-[#3d2419] hover:text-[#faf7f2] sm:bottom-5 sm:right-5 sm:gap-2 sm:px-3.5 sm:py-2 sm:text-[10px] sm:tracking-[0.18em]"
               >
                 <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.6} />
                 <span>Inspect Stitch &amp; Cloth</span>
@@ -463,7 +463,7 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
         {/* Related Pieces */}
         {relatedProducts.length > 0 && (
           <section className="mt-24 border-t border-[#dfd1c2] pt-16">
-            <div className="mb-10 flex items-end justify-between gap-4">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-3 sm:mb-10 sm:gap-4">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.26em] text-[#a57c45]">
                   Complete the Wardrobe
@@ -474,13 +474,13 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
               </div>
               <Link
                 href="/collections"
-                className="text-[11px] uppercase tracking-[0.22em] text-[#3d2419] underline decoration-[#c19a5b] underline-offset-4 hover:text-[#a57c45]"
+                className="shrink-0 text-[11px] uppercase tracking-[0.22em] text-[#3d2419] underline decoration-[#c19a5b] underline-offset-4 hover:text-[#a57c45]"
               >
                 View All Suits
               </Link>
             </div>
 
-            <div className="grid gap-8 md:grid-cols-3">
+            <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
               {relatedProducts.map((rel) => (
                 <Link
                   key={rel.slug}
@@ -514,7 +514,7 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
       </div>
 
       {/* Sticky Mobile Conversion Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-[#c19a5b]/50 bg-[#1c100b] px-4 py-3 text-[#faf7f2] shadow-2xl md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-[#c19a5b]/50 bg-[#1c100b] px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[#faf7f2] shadow-2xl md:hidden">
         <div className="min-w-0">
           <p className="truncate font-serif text-sm text-[#faf7f2]">{product.name}</p>
           <p className="text-xs font-medium text-[#d6b680]">
@@ -551,7 +551,7 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[92vh] max-w-2xl flex-col items-center gap-3"
+            className="relative flex max-h-[92dvh] w-full max-w-2xl flex-col items-center gap-3"
           >
             <button
               type="button"
@@ -564,7 +564,7 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
             <img
               src={activeImage}
               alt={product.name}
-              className="max-h-[80vh] w-auto border border-[#d6b680]/30 object-contain"
+              className="max-h-[75dvh] max-w-full border border-[#d6b680]/30 object-contain"
             />
             {gallery.length > 1 && (
               <div className="flex flex-wrap justify-center gap-2">

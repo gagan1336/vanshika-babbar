@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Menu, X } from 'lucide-react'
 import { getComponentThumb } from '@/lib/rack-thumbs'
 import type { RackLook } from '@/lib/rack-types'
 import { useRackBagStore } from '@/lib/use-rack-store'
@@ -89,8 +89,18 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
   const [toastMsg, setToastMsg] = useState<string | null>(null)
   const toastTimerRef = useRef<number | null>(null)
   const [houseOpen, setHouseOpen] = useState(false)
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const houseRef = useRef<HTMLDivElement>(null)
   const houseTimerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    if (!mobileNavOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileNavOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [mobileNavOpen])
 
   useEffect(() => {
     if (!houseOpen) return
@@ -868,7 +878,7 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
           <Link href="/appointments">Book Appointment</Link>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <div
             className="inline-flex border border-[#d6cfc3] bg-[#fbf9f5]"
             role="group"
@@ -879,7 +889,7 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
                 key={curr}
                 type="button"
                 onClick={() => setCurrency(curr)}
-                className={`cursor-pointer border-0 px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.14em] transition-colors ${
+                className={`cursor-pointer border-0 px-2 py-1.5 text-[10px] font-medium uppercase tracking-[0.14em] transition-colors sm:px-2.5 ${
                   currency === curr
                     ? 'bg-[#14110f] text-[#fbf9f5]'
                     : 'bg-transparent text-[#6f675c] hover:text-[#14110f]'
@@ -911,8 +921,95 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
             </svg>
             <span data-cart-count>{totalBagCount}</span>
           </button>
+
+          <button
+            type="button"
+            aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileNavOpen}
+            onClick={() => setMobileNavOpen((v) => !v)}
+            className="site-header-menu-btn"
+          >
+            {mobileNavOpen ? <X className="h-4 w-4" strokeWidth={1.6} /> : <Menu className="h-4 w-4" strokeWidth={1.6} />}
+          </button>
         </div>
       </header>
+
+      {/* Mobile & Tablet Navigation Drawer for Homepage */}
+      {mobileNavOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+          className="fixed inset-0 z-[100] flex flex-col justify-between gap-6 overflow-y-auto bg-[#fbf9f5] px-6 pb-8 pt-6 text-[#14110f] sm:px-10"
+        >
+          <div>
+            <div className="flex items-center justify-between border-b border-[#d6cfc3] pb-4">
+              <div className="flex flex-col leading-none">
+                <span className="font-serif text-xl uppercase tracking-[0.2em]">Vanshika Babbar</span>
+                <span className="mt-1 text-[9px] uppercase tracking-[0.3em] text-[#8a7a5a]">
+                  Bespoke Tailoring · Dubai &amp; Delhi
+                </span>
+              </div>
+              <button
+                type="button"
+                aria-label="Close navigation menu"
+                onClick={() => setMobileNavOpen(false)}
+                className="flex h-10 w-10 items-center justify-center border border-[#d6cfc3] text-[#14110f]"
+              >
+                <X className="h-4 w-4" strokeWidth={1.6} />
+              </button>
+            </div>
+
+            <nav aria-label="Mobile navigation" className="mt-4 flex flex-col">
+              {[
+                { label: 'Home', href: '/' },
+                { label: 'Collections', href: '/collections' },
+                { label: 'Custom Suits Studio', href: '/design' },
+                { label: 'Services', href: '/services' },
+                { label: 'About & Heritage', href: '/about' },
+                { label: 'Brands & Cloth Houses', href: '/brands' },
+                { label: 'Journal', href: '/journal' },
+              ].map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileNavOpen(false)}
+                  className="border-b border-[#e5ded2] py-3.5 font-serif text-2xl font-light text-[#14110f] transition-colors hover:text-[#8a7a5a]"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          <div className="space-y-3">
+            <Link
+              href="/appointments"
+              onClick={() => setMobileNavOpen(false)}
+              className="block w-full bg-[#14110f] px-6 py-4 text-center text-[11px] font-medium uppercase tracking-[0.2em] text-[#fbf9f5]"
+            >
+              Book Private Appointment
+            </Link>
+            <div className="flex items-center justify-between border border-[#d6cfc3] bg-[#f2eee5] px-4 py-3 text-[11px]">
+              <span className="uppercase tracking-[0.16em] text-[#6f675c]">Currency</span>
+              <div className="inline-flex gap-2">
+                {(['INR', 'AED'] as const).map((curr) => (
+                  <button
+                    key={curr}
+                    type="button"
+                    onClick={() => setCurrency(curr)}
+                    className={`px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                      currency === curr ? 'bg-[#14110f] text-[#fbf9f5]' : 'text-[#6f675c]'
+                    }`}
+                  >
+                    {curr}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Main Split-Screen Runway Section */}
       <section
@@ -1233,7 +1330,7 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
                           <button
                             key={comp.sku}
                             type="button"
-                            className={`rw__pin${hotIdx === idx ? ' is-hot' : ''}`}
+                            className={`rw__pin${hotIdx === idx ? ' is-hot' : ''}${leftPct > 55 ? ' rw__pin--flip' : ''}`}
                             data-tip={comp.name}
                             style={
                               {
@@ -1291,15 +1388,15 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
               {/* Accessible List View Overlay */}
               {listOpen && (
                 <div
-                  className="absolute inset-0 z-35 overflow-y-auto bg-[#fbf9f5] p-6 sm:p-10"
+                  className="absolute inset-0 z-35 overflow-y-auto bg-[#fbf9f5] p-4 sm:p-10"
                   role="dialog"
                   aria-label="Complete collection index"
                 >
                   <div className="mx-auto max-w-4xl">
-                    <div className="flex items-end justify-between border-b border-[#d6cfc3] pb-4">
+                    <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#d6cfc3] pb-4">
                       <div>
                         <span className="rw__eyebrow">Complete Index</span>
-                        <h2 className="mt-2 font-serif text-3xl font-medium text-[#14110f]">
+                        <h2 className="mt-1.5 font-serif text-2xl font-medium text-[#14110f] sm:mt-2 sm:text-3xl">
                           All Seven Tailored Looks
                         </h2>
                       </div>

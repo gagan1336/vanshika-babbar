@@ -179,7 +179,7 @@ export function SuitSizeChart({
       </div>
 
       {/* Measurements Card */}
-      <div className="space-y-5 border border-[#dfd1c2] bg-[#f7f2eb] p-4">
+      <div className="space-y-5 border border-[#dfd1c2] bg-[#f7f2eb] p-3.5 sm:p-4">
         {!isTrouserOnly && (
           <div>
             <p className="mb-2.5 border-b border-[#dfd1c2] pb-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#3d2419]">
@@ -188,7 +188,7 @@ export function SuitSizeChart({
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
               {COAT_MEASUREMENT_FIELDS.map((field) => (
                 <label key={field.key} className="block">
-                  <span className="text-[9px] uppercase tracking-[0.16em] text-[#6d5447]">
+                  <span className="text-[9px] uppercase tracking-[0.14em] text-[#6d5447] sm:tracking-[0.16em]">
                     {field.label} ({unit})
                   </span>
                   <input
@@ -203,7 +203,7 @@ export function SuitSizeChart({
                       })
                     }
                     placeholder={unit === 'in' ? field.hintIn : field.hintCm}
-                    className="mt-1 w-full border border-[#dfd1c2] bg-white px-2.5 py-1.5 text-xs text-[#3d2419] placeholder:text-[#a89b92] focus:border-[#3d2419] focus:outline-none"
+                    className="mt-1 w-full border border-[#dfd1c2] bg-white px-2.5 py-2 text-base text-[#3d2419] placeholder:text-[#a89b92] focus:border-[#3d2419] focus:outline-none sm:py-1.5 sm:text-xs"
                   />
                 </label>
               ))}
@@ -218,7 +218,7 @@ export function SuitSizeChart({
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {TROUSER_MEASUREMENT_FIELDS.map((field) => (
               <label key={field.key} className="block">
-                <span className="text-[9px] uppercase tracking-[0.16em] text-[#6d5447]">
+                <span className="text-[9px] uppercase tracking-[0.14em] text-[#6d5447] sm:tracking-[0.16em]">
                   {field.label} ({unit})
                 </span>
                 <input
@@ -233,7 +233,7 @@ export function SuitSizeChart({
                     })
                   }
                   placeholder={unit === 'in' ? field.hintIn : field.hintCm}
-                  className="mt-1 w-full border border-[#dfd1c2] bg-white px-2.5 py-1.5 text-xs text-[#3d2419] placeholder:text-[#a89b92] focus:border-[#3d2419] focus:outline-none"
+                  className="mt-1 w-full border border-[#dfd1c2] bg-white px-2.5 py-2 text-base text-[#3d2419] placeholder:text-[#a89b92] focus:border-[#3d2419] focus:outline-none sm:py-1.5 sm:text-xs"
                 />
               </label>
             ))}

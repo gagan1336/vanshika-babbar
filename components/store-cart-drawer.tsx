@@ -173,7 +173,7 @@ export function StoreCartDrawer(_props: StoreCartDrawerProps) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar — Chocolate Brown Brand Anchor */}
-        <div className="flex items-center justify-between border-b border-[#c19a5b]/35 bg-[#3d2419] px-6 py-5 text-[#faf7f2]">
+        <div className="flex items-center justify-between border-b border-[#c19a5b]/35 bg-[#3d2419] px-4 py-4 text-[#faf7f2] sm:px-6 sm:py-5">
           <div className="flex items-center gap-3">
             <ShoppingBag className="h-4 w-4 text-[#d6b680]" strokeWidth={1.5} />
             <div>
@@ -200,9 +200,9 @@ export function StoreCartDrawer(_props: StoreCartDrawerProps) {
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-6">
+        <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6">
           {confirmation ? (
-            <div className="space-y-5 border border-sand-line bg-[#f5f1ea] p-6">
+            <div className="space-y-5 border border-sand-line bg-[#f5f1ea] p-4 sm:p-6">
               <div className="flex items-center gap-3 text-gold-deep">
                 <CheckCircle2 className="h-5 w-5" strokeWidth={1.5} />
                 <span className="text-[10px] font-medium uppercase tracking-[0.26em]">
@@ -370,7 +370,7 @@ export function StoreCartDrawer(_props: StoreCartDrawerProps) {
                             type="button"
                             onClick={() => updateQty(item.id, -1)}
                             aria-label={`Decrease quantity of ${item.name}`}
-                            className="flex h-7 w-7 items-center justify-center text-[#14110f] hover:bg-[#f5f1ea]"
+                            className="flex h-8 w-8 items-center justify-center text-[#14110f] hover:bg-[#f5f1ea] sm:h-7 sm:w-7"
                           >
                             <Minus className="h-3 w-3" />
                           </button>
@@ -379,7 +379,7 @@ export function StoreCartDrawer(_props: StoreCartDrawerProps) {
                             type="button"
                             onClick={() => updateQty(item.id, 1)}
                             aria-label={`Increase quantity of ${item.name}`}
-                            className="flex h-7 w-7 items-center justify-center text-[#14110f] hover:bg-[#f5f1ea]"
+                            className="flex h-8 w-8 items-center justify-center text-[#14110f] hover:bg-[#f5f1ea] sm:h-7 sm:w-7"
                           >
                             <Plus className="h-3 w-3" />
                           </button>
@@ -441,7 +441,7 @@ export function StoreCartDrawer(_props: StoreCartDrawerProps) {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Your full name"
-                    className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-sm text-[#14110f] focus:border-gold-deep focus:outline-none"
+                    className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-base text-[#14110f] focus:border-gold-deep focus:outline-none sm:text-sm"
                   />
                 </div>
 
@@ -456,7 +456,7 @@ export function StoreCartDrawer(_props: StoreCartDrawerProps) {
                       value={customerEmail}
                       onChange={(e) => setCustomerEmail(e.target.value)}
                       placeholder="name@example.com"
-                      className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-sm text-[#14110f] focus:border-gold-deep focus:outline-none"
+                      className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-base text-[#14110f] focus:border-gold-deep focus:outline-none sm:text-sm"
                     />
                   </div>
                   <div>
@@ -469,7 +469,7 @@ export function StoreCartDrawer(_props: StoreCartDrawerProps) {
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
                       placeholder="+971 / +91 ..."
-                      className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-sm text-[#14110f] focus:border-gold-deep focus:outline-none"
+                      className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-base text-[#14110f] focus:border-gold-deep focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
@@ -482,7 +482,7 @@ export function StoreCartDrawer(_props: StoreCartDrawerProps) {
                     <select
                       value={location}
                       onChange={(e) => setLocation(e.target.value === 'Delhi' ? 'Delhi' : 'Dubai')}
-                      className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-sm text-[#14110f] focus:border-gold-deep focus:outline-none"
+                      className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-base text-[#14110f] focus:border-gold-deep focus:outline-none sm:text-sm"
                     >
                       <option value="Dubai">Dubai, UAE</option>
                       <option value="Delhi">Delhi, India</option>
@@ -497,7 +497,7 @@ export function StoreCartDrawer(_props: StoreCartDrawerProps) {
                       value={discountCode}
                       onChange={(e) => setDiscountCode(e.target.value)}
                       placeholder="Optional code"
-                      className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-sm text-[#14110f] focus:border-gold-deep focus:outline-none"
+                      className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-base text-[#14110f] focus:border-gold-deep focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
@@ -511,7 +511,7 @@ export function StoreCartDrawer(_props: StoreCartDrawerProps) {
                     value={shippingAddress}
                     onChange={(e) => setShippingAddress(e.target.value)}
                     placeholder="Street, residence, city"
-                    className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-sm text-[#14110f] focus:border-gold-deep focus:outline-none"
+                    className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-base text-[#14110f] focus:border-gold-deep focus:outline-none sm:text-sm"
                   />
                 </div>
 
@@ -524,7 +524,7 @@ export function StoreCartDrawer(_props: StoreCartDrawerProps) {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Sleeve adjustment note, travel deadline, etc."
-                    className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-sm text-[#14110f] focus:border-gold-deep focus:outline-none"
+                    className="w-full border border-sand-line bg-white px-3.5 py-2.5 text-base text-[#14110f] focus:border-gold-deep focus:outline-none sm:text-sm"
                   />
                 </div>
 
@@ -547,7 +547,7 @@ export function StoreCartDrawer(_props: StoreCartDrawerProps) {
         </div>
 
         {/* Footer pathway note */}
-        <div className="border-t border-sand-line bg-[#f5f1ea] px-6 py-3.5 text-center">
+        <div className="border-t border-sand-line bg-[#f5f1ea] px-4 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] text-center sm:px-6">
           <Link
             href="/appointments"
             onClick={() => setCartOpen(false)}

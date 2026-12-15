@@ -149,10 +149,10 @@ export function StylingBagModal({
         if (e.target === e.currentTarget) setBagOpen(false)
       }}
     >
-      <div className="max-h-[85dvh] w-[min(560px,100vw-32px)] overflow-y-auto border border-[#d9d2c6] bg-[#fbf9f5] p-6 text-[#14110f] shadow-2xl sm:p-7">
+      <div className="max-h-[90dvh] w-[min(560px,100vw-24px)] overflow-y-auto border border-[#d9d2c6] bg-[#fbf9f5] p-4 text-[#14110f] shadow-2xl sm:p-7">
         {/* Heading */}
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="m-0 font-serif text-[28px] font-medium leading-none text-[#14110f]">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="m-0 font-serif text-2xl font-medium leading-none text-[#14110f] sm:text-[28px]">
             Your styling bag
           </h2>
 
@@ -321,12 +321,12 @@ export function StylingBagModal({
                 return (
                   <div
                     key={item.id}
-                    className="grid grid-cols-[60px_1fr_auto] items-center gap-[18px] py-[18px]"
+                    className="grid grid-cols-[52px_minmax(0,1fr)_auto] items-center gap-3 py-3.5 sm:grid-cols-[60px_1fr_auto] sm:gap-[18px] sm:py-[18px]"
                   >
                     <img
                       src={thumbUrl}
                       alt={item.componentName}
-                      className="h-[80px] w-[60px] bg-[#ece6da] object-contain"
+                      className="h-[68px] w-[52px] bg-[#ece6da] object-contain sm:h-[80px] sm:w-[60px]"
                     />
                     <div className="min-w-0">
                       <h3 className="m-0 mb-1.5 text-[14px] font-medium text-[#14110f]">
@@ -373,7 +373,7 @@ export function StylingBagModal({
                       type="button"
                       onClick={() => removeItem(item.id)}
                       aria-label={`Remove ${item.componentName}`}
-                      className="cursor-pointer border-0 bg-transparent p-3 text-[20px] leading-none text-[#6f675c] hover:text-[#14110f]"
+                      className="cursor-pointer border-0 bg-transparent p-2 text-[20px] leading-none text-[#6f675c] hover:text-[#14110f] sm:p-3"
                     >
                       ×
                     </button>

@@ -19,13 +19,13 @@ export default function BrandsPage() {
   return (
     <>
       <SiteNav />
-      <main className="pt-24">
-        <section className="bg-chocolate py-20 text-ivory sm:py-28">
-          <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
+      <main className="pt-18 sm:pt-24">
+        <section className="bg-chocolate py-14 text-ivory sm:py-24">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
             <span className="text-[10px] uppercase tracking-luxe text-gold">
               Provenance &amp; Partnerships
             </span>
-            <h1 className="mt-5 max-w-4xl font-serif text-5xl font-light leading-[0.98] text-ivory sm:text-6xl lg:text-7xl">
+            <h1 className="mt-5 max-w-4xl font-serif text-4xl font-light leading-[1.02] text-ivory sm:text-6xl lg:text-7xl">
               Brands &amp; Houses{' '}
               <span className="italic text-gold-light">We Have Worked With</span>
             </h1>
@@ -37,11 +37,11 @@ export default function BrandsPage() {
 
         <section className="bg-ivory py-20 sm:py-28">
           <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
               {BRAND_HOUSES.map((house) => (
                 <article
                   key={house.id}
-                  className="flex flex-col justify-between border border-chocolate/15 bg-alabaster p-8 sm:p-10"
+                  className="flex flex-col justify-between border border-chocolate/15 bg-alabaster p-5 sm:p-10"
                 >
                   <div>
                     <div className="flex items-center justify-between border-b border-chocolate/10 pb-4">

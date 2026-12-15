@@ -56,17 +56,17 @@ export default async function CollectionsPage({
   return (
     <>
       <SiteNav />
-      <main className="min-h-screen bg-[#faf7f2] pt-20 text-[#3d2419]">
+      <main className="min-h-screen bg-[#faf7f2] pt-18 text-[#3d2419] sm:pt-20">
         {/* Editorial Authority Hero */}
-        <section className="border-b border-[#dfd1c2] bg-[#fdfbf8] py-14 md:py-20">
-          <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+        <section className="border-b border-[#dfd1c2] bg-[#fdfbf8] py-10 sm:py-14 md:py-20">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-12">
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
               <div className="max-w-3xl">
-                <span className="inline-flex items-center gap-2 bg-[#3d2419] px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.28em] text-[#d6b680]">
-                  <Award className="h-3 w-3" strokeWidth={1.6} />
+                <span className="inline-flex items-center gap-2 bg-[#3d2419] px-3 py-1.5 text-[9.5px] font-medium uppercase tracking-[0.22em] text-[#d6b680] sm:px-3.5 sm:text-[10px] sm:tracking-[0.28em]">
+                  <Award className="h-3 w-3 shrink-0" strokeWidth={1.6} />
                   <span>The House Collection · Ready &amp; Made-to-Order Commissions</span>
                 </span>
-                <h1 className="mt-5 font-serif text-4xl font-light leading-[1.04] text-[#3d2419] md:text-6xl">
+                <h1 className="mt-5 font-serif text-3xl font-light leading-[1.06] text-[#3d2419] sm:text-4xl md:text-6xl">
                   Tailored to Command Every Room{' '}
                   <span className="italic text-[#a57c45]">You Walk Into.</span>
                 </h1>
@@ -134,16 +134,16 @@ export default async function CollectionsPage({
                 From multi-day wedding capsules to boardroom travel wardrobes in Zegna, Loro Piana, Dormeuil, or Holland &amp; Sherry — design yours interactively online or sit privately with Vanshika&apos;s team.
               </p>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
+            <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
               <Link
                 href="/design"
-                className="inline-flex items-center justify-center border border-[#d6b680]/60 px-6 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-[#faf7f2] transition-colors hover:border-[#d6b680] hover:bg-[#d6b680] hover:text-[#2a1810]"
+                className="inline-flex items-center justify-center border border-[#d6b680]/60 px-6 py-4 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-[#faf7f2] transition-colors hover:border-[#d6b680] hover:bg-[#d6b680] hover:text-[#2a1810]"
               >
                 Open Custom Suits Studio
               </Link>
               <Link
                 href="/appointments"
-                className="inline-flex items-center justify-center border border-[#d6b680] bg-[#d6b680] px-7 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-[#2a1810] transition-colors hover:border-[#faf7f2] hover:bg-[#faf7f2]"
+                className="inline-flex items-center justify-center border border-[#d6b680] bg-[#d6b680] px-7 py-4 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-[#2a1810] transition-colors hover:border-[#faf7f2] hover:bg-[#faf7f2]"
               >
                 Book Private Appointment
               </Link>

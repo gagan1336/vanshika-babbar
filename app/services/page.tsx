@@ -127,15 +127,15 @@ export default function ServicesPage() {
       <SiteNav darkHero />
       <main className="min-h-screen bg-[#faf7f2] text-[#3d2419]">
         {/* Deep Chocolate Visiting Atelier Hero */}
-        <section className="border-b border-[#c19a5b]/25 bg-[#1b0f0a] pb-20 pt-32 text-[#faf7f2] md:pb-24 md:pt-40">
-          <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 md:px-12 lg:grid-cols-12 lg:gap-16">
+        <section className="border-b border-[#c19a5b]/25 bg-[#1b0f0a] pb-14 pt-28 text-[#faf7f2] sm:pb-20 sm:pt-32 md:pb-24 md:pt-40">
+          <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 sm:px-6 md:px-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-3.5 text-[10px] font-medium uppercase tracking-[0.3em] text-[#d6b680]">
+              <div className="flex items-center gap-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#d6b680] sm:tracking-[0.3em]">
                 <span className="inline-block h-px w-8 bg-[#c19a5b]/70" />
                 <span>Private Visiting Services · Dubai &amp; New Delhi</span>
               </div>
 
-              <h1 className="mt-6 font-serif text-[clamp(2.6rem,5.2vw,4.7rem)] font-light leading-[1.03] text-[#faf7f2]">
+              <h1 className="mt-6 font-serif text-[clamp(2.25rem,5.2vw,4.7rem)] font-light leading-[1.05] text-[#faf7f2]">
                 Tailored Around Your Life,{' '}
                 <span className="block italic text-[#d6b680]">Crafted at Your Door.</span>
               </h1>
@@ -251,7 +251,7 @@ export default function ServicesPage() {
                         {service.num} · {service.subtitle}
                       </span>
 
-                      <h2 className="mt-3.5 font-serif text-4xl font-light leading-[1.08] text-[#3d2419] sm:text-5xl">
+                      <h2 className="mt-3.5 font-serif text-3xl font-light leading-[1.08] text-[#3d2419] sm:text-4xl md:text-5xl">
                         {service.title}
                       </h2>
 

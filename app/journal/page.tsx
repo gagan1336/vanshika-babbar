@@ -19,14 +19,14 @@ export default function JournalPage() {
   return (
     <>
       <SiteNav />
-      <main className="pt-24">
+      <main className="pt-18 sm:pt-24">
         {/* Hero */}
-        <section className="bg-chocolate py-20 text-ivory sm:py-28">
-          <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
+        <section className="bg-chocolate py-14 text-ivory sm:py-24">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
             <span className="text-[10px] uppercase tracking-luxe text-gold">
               Editorial &amp; Content Studio
             </span>
-            <h1 className="mt-5 max-w-4xl font-serif text-5xl font-light leading-[0.98] text-ivory sm:text-6xl lg:text-7xl">
+            <h1 className="mt-5 max-w-4xl font-serif text-4xl font-light leading-[1.02] text-ivory sm:text-6xl lg:text-7xl">
               The Atelier Journal{' '}
               <span className="italic text-gold-light">&amp; Styling Guides</span>
             </h1>
