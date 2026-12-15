@@ -240,10 +240,10 @@ export function HomeDualPathwaySections({ products }: HomeDualPathwaySectionsPro
             <article data-reveal className="group relative flex flex-col lg:col-span-6 lg:pr-5">
               <div className="relative h-56 overflow-hidden border border-[#3d2419]/15 bg-[#1b100b] sm:h-64">
                 <img
-                  src="/images/hd-2.jpg"
-                  alt="Signature house suits and Black Label edition"
+                  src="/images/pathways/house-store-bg.jpg"
+                  alt="Curated brushed-brass tailoring rack holding charcoal, taupe, and espresso bespoke jackets with open-collar shirts"
                   loading="lazy"
-                  className="h-full w-full object-cover object-[center_20%] transition-transform duration-1000 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-[1.03]"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1a0f0a]/60 via-transparent to-transparent" />
                 <div className="absolute left-4 top-4 border border-[#faf7f2]/25 bg-[#180d09]/70 px-3 py-1 backdrop-blur-md">
@@ -299,10 +299,10 @@ export function HomeDualPathwaySections({ products }: HomeDualPathwaySectionsPro
             <article data-reveal className="group relative flex flex-col lg:col-span-6 lg:pl-5">
               <div className="relative h-56 overflow-hidden border border-[#c19a5b]/30 bg-[#1a0f0a] sm:h-64">
                 <img
-                  src="/images/craft-fitting.png"
-                  alt="Master tailor sculpting bespoke full-canvas suiting"
+                  src="/images/pathways/bespoke-atelier-bg.jpg"
+                  alt="Walnut bespoke cutting bench with Italian Super 160s cloth bolts, brass tailor shears, chalk, and patterns"
                   loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-1000 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover object-[center_55%] transition-transform duration-1000 group-hover:scale-[1.03]"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160c08]/75 via-[#160c08]/10 to-transparent" />
                 <div className="absolute right-4 top-4 border border-[#d6b680]/40 bg-[#180d09]/75 px-3 py-1 backdrop-blur-md">

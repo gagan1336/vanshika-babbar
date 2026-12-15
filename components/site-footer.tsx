@@ -39,7 +39,8 @@ export function SiteFooter() {
           <div className="lg:col-span-5">
             <Link
               href="/"
-              className="inline-block font-serif text-2xl font-light tracking-wide text-[#faf7f2] transition-opacity hover:opacity-85 sm:text-[28px]"
+              className="inline-block text-2xl font-medium tracking-wide text-[#faf7f2] transition-opacity hover:opacity-85 sm:text-[28px]"
+              style={{ fontFamily: 'var(--font-cinzel), "Cinzel", Georgia, serif' }}
             >
               Vanshika <span className="italic text-[#d6b680]">Babbar</span>
             </Link>

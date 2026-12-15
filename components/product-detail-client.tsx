@@ -76,9 +76,10 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
     return nums.length > 0 && Math.max(...nums) <= 38 && product.availableSizes.includes('32')
   }, [product.availableSizes])
 
+  const isShirtCategory = product.category === 'Shirts'
   const formattedFit = useMemo(
-    () => formatMeasurementSummary(filledMeasurements, isTrouserOnly),
-    [filledMeasurements, isTrouserOnly]
+    () => formatMeasurementSummary(filledMeasurements, isTrouserOnly, isShirtCategory),
+    [filledMeasurements, isTrouserOnly, isShirtCategory]
   )
 
   const blackLabelInitialNote = useMemo(() => {
@@ -322,9 +323,10 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
                 </p>
               </div>
 
-              {/* Tailored Coat & Trouser Measurements */}
+              {/* Tailored Garment Measurements */}
               <SuitSizeChart
                 availableSizes={product.availableSizes}
+                category={product.category}
                 measurements={filledMeasurements}
                 onChangeMeasurements={setFilledMeasurements}
               />

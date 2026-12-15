@@ -88,9 +88,12 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
   const [bundleMsg, setBundleMsg] = useState('')
   const [toastMsg, setToastMsg] = useState<string | null>(null)
   const toastTimerRef = useRef<number | null>(null)
+  const [collectionsOpen, setCollectionsOpen] = useState(false)
   const [houseOpen, setHouseOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const collectionsRef = useRef<HTMLDivElement>(null)
   const houseRef = useRef<HTMLDivElement>(null)
+  const collectionsTimerRef = useRef<number | null>(null)
   const houseTimerRef = useRef<number | null>(null)
 
   useEffect(() => {
@@ -101,6 +104,24 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [mobileNavOpen])
+
+  useEffect(() => {
+    if (!collectionsOpen) return
+    const onDocDown = (e: PointerEvent) => {
+      if (collectionsRef.current && !collectionsRef.current.contains(e.target as Node)) {
+        setCollectionsOpen(false)
+      }
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCollectionsOpen(false)
+    }
+    document.addEventListener('pointerdown', onDocDown)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDocDown)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [collectionsOpen])
 
   useEffect(() => {
     if (!houseOpen) return
@@ -122,9 +143,20 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
 
   useEffect(() => {
     return () => {
+      if (collectionsTimerRef.current) window.clearTimeout(collectionsTimerRef.current)
       if (houseTimerRef.current) window.clearTimeout(houseTimerRef.current)
     }
   }, [])
+
+  const openCollectionsMenu = () => {
+    if (collectionsTimerRef.current) window.clearTimeout(collectionsTimerRef.current)
+    setCollectionsOpen(true)
+  }
+
+  const scheduleCloseCollectionsMenu = () => {
+    if (collectionsTimerRef.current) window.clearTimeout(collectionsTimerRef.current)
+    collectionsTimerRef.current = window.setTimeout(() => setCollectionsOpen(false), 140)
+  }
 
   const openHouseMenu = () => {
     if (houseTimerRef.current) window.clearTimeout(houseTimerRef.current)
@@ -835,7 +867,9 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
       {/* Exact Template Light Editorial Top Bar */}
       <header className="site-header shopify-section-group-header-group">
         <Link href="/" className="brand" aria-label="Vanshika Babbar home">
-          <b>Vanshika Babbar</b>
+          <b style={{ fontFamily: 'var(--font-cinzel), "Cinzel", Georgia, serif', fontWeight: 500 }}>
+            Vanshika Babbar
+          </b>
           <i>Bespoke Tailoring</i>
         </Link>
 
@@ -843,7 +877,42 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
           <Link href="/" aria-current="page">
             Home
           </Link>
-          <Link href="/collections">Collections</Link>
+
+          <div
+            ref={collectionsRef}
+            className={`nav-dd ${collectionsOpen ? 'is-open' : ''}`}
+            onMouseEnter={openCollectionsMenu}
+            onMouseLeave={scheduleCloseCollectionsMenu}
+          >
+            <Link href="/collections" className="py-3" onClick={() => setCollectionsOpen(false)}>
+              Collections
+            </Link>
+            <button
+              type="button"
+              className="nav-dd-btn !pl-1"
+              aria-label="Collections sub-categories"
+              aria-expanded={collectionsOpen}
+              aria-haspopup="menu"
+              onClick={() => setCollectionsOpen((v) => !v)}
+            >
+              <ChevronDown className="nav-dd-chevron h-3.5 w-3.5" strokeWidth={1.7} />
+            </button>
+            <div className="nav-dd-panel" role="menu">
+              <Link href="/collections?category=Sports+Jackets" role="menuitem" onClick={() => setCollectionsOpen(false)}>
+                Sports Jackets
+              </Link>
+              <Link href="/collections?category=Single+Breasted" role="menuitem" onClick={() => setCollectionsOpen(false)}>
+                Single Breasted
+              </Link>
+              <Link href="/collections?category=Double+Breasted" role="menuitem" onClick={() => setCollectionsOpen(false)}>
+                Double Breasted
+              </Link>
+              <Link href="/collections?category=Shirts" role="menuitem" onClick={() => setCollectionsOpen(false)}>
+                Shirts
+              </Link>
+            </div>
+          </div>
+
           <Link href="/design">Custom Suits</Link>
 
           <div
@@ -945,7 +1014,12 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
           <div>
             <div className="flex items-center justify-between border-b border-[#d6cfc3] pb-4">
               <div className="flex flex-col leading-none">
-                <span className="font-serif text-xl uppercase tracking-[0.2em]">Vanshika Babbar</span>
+                <span
+                  className="text-xl font-medium uppercase tracking-[0.18em]"
+                  style={{ fontFamily: 'var(--font-cinzel), "Cinzel", Georgia, serif' }}
+                >
+                  Vanshika Babbar
+                </span>
                 <span className="mt-1 text-[9px] uppercase tracking-[0.3em] text-[#8a7a5a]">
                   Bespoke Tailoring · Dubai &amp; Delhi
                 </span>
@@ -961,9 +1035,40 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
             </div>
 
             <nav aria-label="Mobile navigation" className="mt-4 flex flex-col">
+              <Link
+                href="/"
+                onClick={() => setMobileNavOpen(false)}
+                className="border-b border-[#e5ded2] py-3.5 font-serif text-2xl font-light text-[#14110f] transition-colors hover:text-[#8a7a5a]"
+              >
+                Home
+              </Link>
+              <div className="border-b border-[#e5ded2] py-3.5">
+                <Link
+                  href="/collections"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="block font-serif text-2xl font-light text-[#14110f] transition-colors hover:text-[#8a7a5a]"
+                >
+                  Collections
+                </Link>
+                <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 pl-3">
+                  {[
+                    { label: 'Sports Jackets', href: '/collections?category=Sports+Jackets' },
+                    { label: 'Single Breasted', href: '/collections?category=Single+Breasted' },
+                    { label: 'Double Breasted', href: '/collections?category=Double+Breasted' },
+                    { label: 'Shirts', href: '/collections?category=Shirts' },
+                  ].map((sub) => (
+                    <Link
+                      key={sub.href}
+                      href={sub.href}
+                      onClick={() => setMobileNavOpen(false)}
+                      className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8a7a5a] hover:text-[#14110f]"
+                    >
+                      {sub.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
               {[
-                { label: 'Home', href: '/' },
-                { label: 'Collections', href: '/collections' },
                 { label: 'Custom Suits Studio', href: '/design' },
                 { label: 'Services', href: '/services' },
                 { label: 'About & Heritage', href: '/about' },

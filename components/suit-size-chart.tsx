@@ -75,24 +75,30 @@ export const EMPTY_FILLED_MEASUREMENTS: FilledSuitMeasurements = {
 
 export function formatMeasurementSummary(
   m: FilledSuitMeasurements,
-  isTrouserOnly: boolean
+  isTrouserOnly: boolean,
+  isShirt = false
 ): { sizeLabel: string; customNote: string } {
   const coatPairs: string[] = []
   if (!isTrouserOnly) {
     for (const f of COAT_MEASUREMENT_FIELDS) {
       const val = m[f.key].trim()
-      if (val) coatPairs.push(`${f.label} ${val}${m.unit}`)
+      if (val) {
+        const label = isShirt && f.key === 'jacketLength' ? 'Shirt Length' : f.label
+        coatPairs.push(`${label} ${val}${m.unit}`)
+      }
     }
   }
 
   const trouserPairs: string[] = []
-  for (const f of TROUSER_MEASUREMENT_FIELDS) {
-    const val = m[f.key].trim()
-    if (val) trouserPairs.push(`${f.label} ${val}${m.unit}`)
+  if (!isShirt) {
+    for (const f of TROUSER_MEASUREMENT_FIELDS) {
+      const val = m[f.key].trim()
+      if (val) trouserPairs.push(`${f.label} ${val}${m.unit}`)
+    }
   }
 
   const sections: string[] = []
-  if (coatPairs.length > 0) sections.push(`Coat: ${coatPairs.join(', ')}`)
+  if (coatPairs.length > 0) sections.push(`${isShirt ? 'Shirt' : 'Coat'}: ${coatPairs.join(', ')}`)
   if (trouserPairs.length > 0) sections.push(`Trousers: ${trouserPairs.join(', ')}`)
   if (m.note.trim()) sections.push(`Note: ${m.note.trim()}`)
 
@@ -108,16 +114,19 @@ export function formatMeasurementSummary(
 
 interface SuitSizeChartProps {
   availableSizes?: string[]
+  category?: string
   measurements: FilledSuitMeasurements
   onChangeMeasurements: (next: FilledSuitMeasurements) => void
 }
 
 export function SuitSizeChart({
   availableSizes = [],
+  category,
   measurements,
   onChangeMeasurements,
 }: SuitSizeChartProps) {
   const unit = measurements.unit
+  const isShirt = category === 'Shirts'
 
   const isTrouserOnly = (() => {
     const nums = availableSizes.map((s) => Number(s)).filter((n) => !Number.isNaN(n))
@@ -183,10 +192,45 @@ export function SuitSizeChart({
         {!isTrouserOnly && (
           <div>
             <p className="mb-2.5 border-b border-[#dfd1c2] pb-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#3d2419]">
-              Coat ({unit.toUpperCase()})
+              {isShirt ? 'Shirt' : 'Coat'} ({unit.toUpperCase()})
             </p>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-              {COAT_MEASUREMENT_FIELDS.map((field) => (
+              {COAT_MEASUREMENT_FIELDS.map((field) => {
+                const fieldLabel =
+                  isShirt && field.key === 'jacketLength' ? 'Shirt Length' : field.label
+                return (
+                  <label key={field.key} className="block">
+                    <span className="text-[9px] uppercase tracking-[0.14em] text-[#6d5447] sm:tracking-[0.16em]">
+                      {fieldLabel} ({unit})
+                    </span>
+                    <input
+                      type="text"
+                      inputMode="decimal"
+                      value={measurements[field.key]}
+                      onChange={(e) =>
+                        onChangeMeasurements({
+                          ...measurements,
+                          unit,
+                          [field.key]: e.target.value,
+                        })
+                      }
+                      placeholder={unit === 'in' ? field.hintIn : field.hintCm}
+                      className="mt-1 w-full border border-[#dfd1c2] bg-white px-2.5 py-2 text-base text-[#3d2419] placeholder:text-[#a89b92] focus:border-[#3d2419] focus:outline-none sm:py-1.5 sm:text-xs"
+                    />
+                  </label>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {!isShirt && (
+          <div>
+            <p className="mb-2.5 border-b border-[#dfd1c2] pb-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#3d2419]">
+              Trousers ({unit.toUpperCase()})
+            </p>
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              {TROUSER_MEASUREMENT_FIELDS.map((field) => (
                 <label key={field.key} className="block">
                   <span className="text-[9px] uppercase tracking-[0.14em] text-[#6d5447] sm:tracking-[0.16em]">
                     {field.label} ({unit})
@@ -210,35 +254,6 @@ export function SuitSizeChart({
             </div>
           </div>
         )}
-
-        <div>
-          <p className="mb-2.5 border-b border-[#dfd1c2] pb-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#3d2419]">
-            Trousers ({unit.toUpperCase()})
-          </p>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-            {TROUSER_MEASUREMENT_FIELDS.map((field) => (
-              <label key={field.key} className="block">
-                <span className="text-[9px] uppercase tracking-[0.14em] text-[#6d5447] sm:tracking-[0.16em]">
-                  {field.label} ({unit})
-                </span>
-                <input
-                  type="text"
-                  inputMode="decimal"
-                  value={measurements[field.key]}
-                  onChange={(e) =>
-                    onChangeMeasurements({
-                      ...measurements,
-                      unit,
-                      [field.key]: e.target.value,
-                    })
-                  }
-                  placeholder={unit === 'in' ? field.hintIn : field.hintCm}
-                  className="mt-1 w-full border border-[#dfd1c2] bg-white px-2.5 py-2 text-base text-[#3d2419] placeholder:text-[#a89b92] focus:border-[#3d2419] focus:outline-none sm:py-1.5 sm:text-xs"
-                />
-              </label>
-            ))}
-          </div>
-        </div>
 
         <label className="block border-t border-[#dfd1c2] pt-3">
           <span className="text-[9px] uppercase tracking-[0.18em] text-[#6d5447]">

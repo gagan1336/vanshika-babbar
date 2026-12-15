@@ -25,19 +25,21 @@
 }
 
 .site-header .brand b {
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-family: var(--font-cinzel), "Cinzel", Georgia, "Times New Roman", serif;
   font-weight: 500;
-  font-size: 24px;
-  letter-spacing: 0.26em;
+  font-size: 22px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
+  color: #14110f;
 }
 
 .site-header .brand i {
   font-style: normal;
+  font-weight: 500;
   font-size: 8.5px;
   letter-spacing: 0.42em;
   text-transform: uppercase;
-  color: #8a7a5a;
+  color: #7d6f54;
 }
 
 .site-header nav {
@@ -1725,7 +1727,7 @@
   }
   .site-header .brand b {
     font-size: 18px;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.16em;
   }
   .rw__grid {
     grid-template-columns: 1fr;
@@ -1792,7 +1794,7 @@
   }
   .site-header .brand b {
     font-size: 14px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.11em;
     white-space: nowrap;
   }
   .site-header .brand i {

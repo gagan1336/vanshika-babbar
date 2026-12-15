@@ -43,8 +43,14 @@ function NavStoreCartTrigger({
   )
 }
 
+const COLLECTIONS_DROPDOWN_LINKS = [
+  { label: 'Sports Jackets', href: '/collections?category=Sports+Jackets' },
+  { label: 'Single Breasted', href: '/collections?category=Single+Breasted' },
+  { label: 'Double Breasted', href: '/collections?category=Double+Breasted' },
+  { label: 'Shirts', href: '/collections?category=Shirts' },
+]
+
 const NAV_LINKS = [
-  { label: 'Store', href: '/collections' },
   { label: 'Custom Suits', href: '/design' },
 ]
 
@@ -58,8 +64,11 @@ export function SiteNav({ darkHero = false }: { darkHero?: boolean }) {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [collectionsOpen, setCollectionsOpen] = useState(false)
   const [houseOpen, setHouseOpen] = useState(false)
+  const collectionsRef = useRef<HTMLDivElement>(null)
   const houseRef = useRef<HTMLDivElement>(null)
+  const collectionsTimerRef = useRef<number | null>(null)
   const closeTimerRef = useRef<number | null>(null)
 
   useEffect(() => {
@@ -71,8 +80,27 @@ export function SiteNav({ darkHero = false }: { darkHero?: boolean }) {
 
   useEffect(() => {
     setOpen(false)
+    setCollectionsOpen(false)
     setHouseOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (!collectionsOpen) return
+    const onDocDown = (e: PointerEvent) => {
+      if (collectionsRef.current && !collectionsRef.current.contains(e.target as Node)) {
+        setCollectionsOpen(false)
+      }
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCollectionsOpen(false)
+    }
+    document.addEventListener('pointerdown', onDocDown)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDocDown)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [collectionsOpen])
 
   useEffect(() => {
     if (!houseOpen) return
@@ -94,9 +122,20 @@ export function SiteNav({ darkHero = false }: { darkHero?: boolean }) {
 
   useEffect(() => {
     return () => {
+      if (collectionsTimerRef.current) window.clearTimeout(collectionsTimerRef.current)
       if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current)
     }
   }, [])
+
+  const openCollections = () => {
+    if (collectionsTimerRef.current) window.clearTimeout(collectionsTimerRef.current)
+    setCollectionsOpen(true)
+  }
+
+  const scheduleCloseCollections = () => {
+    if (collectionsTimerRef.current) window.clearTimeout(collectionsTimerRef.current)
+    collectionsTimerRef.current = window.setTimeout(() => setCollectionsOpen(false), 140)
+  }
 
   const openHouse = () => {
     if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current)
@@ -108,6 +147,8 @@ export function SiteNav({ darkHero = false }: { darkHero?: boolean }) {
     closeTimerRef.current = window.setTimeout(() => setHouseOpen(false), 140)
   }
 
+  const collectionsActive =
+    pathname === '/collections' || pathname.startsWith('/collections/')
   const houseActive = HOUSE_DROPDOWN_LINKS.some(
     (item) => pathname === item.href || pathname.startsWith(`${item.href}/`)
   )
@@ -136,12 +177,18 @@ export function SiteNav({ darkHero = false }: { darkHero?: boolean }) {
                 : 'border-chocolate bg-chocolate text-ivory group-hover:border-gold group-hover:bg-chocolate-deep'
                 }`}
             >
-              <span className="font-serif text-xs tracking-wider sm:text-sm">VB</span>
+              <span
+                className="text-xs font-medium tracking-wider sm:text-sm"
+                style={{ fontFamily: 'var(--font-cinzel), "Cinzel", Georgia, serif' }}
+              >
+                VB
+              </span>
             </div>
             <div className="flex min-w-0 flex-col leading-none">
               <span
-                className={`truncate font-serif text-base tracking-wide transition-colors duration-300 sm:text-xl ${useLightText ? 'text-ivory' : 'text-chocolate'
+                className={`truncate text-base font-medium tracking-wide transition-colors duration-300 sm:text-xl ${useLightText ? 'text-ivory' : 'text-chocolate'
                   }`}
+                style={{ fontFamily: 'var(--font-cinzel), "Cinzel", Georgia, serif' }}
               >
                 Vanshika Babbar
               </span>
@@ -156,6 +203,69 @@ export function SiteNav({ darkHero = false }: { darkHero?: boolean }) {
 
           {/* Desktop Links */}
           <div className="hidden items-center gap-8 lg:flex">
+            <div
+              ref={collectionsRef}
+              className="relative flex items-center gap-1"
+              onMouseEnter={openCollections}
+              onMouseLeave={scheduleCloseCollections}
+            >
+              <Link
+                href="/collections"
+                className={`relative text-[10px] uppercase tracking-luxe transition-colors duration-300 ${
+                  useLightText
+                    ? collectionsActive || collectionsOpen
+                      ? 'text-gold'
+                      : 'text-ivory/80 hover:text-ivory'
+                    : collectionsActive || collectionsOpen
+                      ? 'font-medium text-chocolate'
+                      : 'text-taupe hover:text-chocolate'
+                }`}
+              >
+                Collections
+                <span
+                  className={`absolute -bottom-1.5 left-0 h-px bg-gold transition-all duration-300 ${
+                    collectionsActive ? 'w-full' : 'w-0'
+                  }`}
+                />
+              </Link>
+              <button
+                type="button"
+                aria-expanded={collectionsOpen}
+                aria-haspopup="menu"
+                aria-label="Toggle Collections sub-menu"
+                onClick={() => setCollectionsOpen((v) => !v)}
+                className={`cursor-pointer p-0.5 transition-colors ${
+                  useLightText ? 'text-ivory/80 hover:text-ivory' : 'text-taupe hover:text-chocolate'
+                }`}
+              >
+                <ChevronDown
+                  className={`h-3 w-3 transition-transform duration-200 ${collectionsOpen ? 'rotate-180' : ''}`}
+                  strokeWidth={1.6}
+                />
+              </button>
+
+              <div
+                role="menu"
+                className={`absolute left-0 top-full z-50 mt-3 min-w-[200px] border border-chocolate/15 bg-ivory py-1.5 shadow-xl transition-all duration-200 ${
+                  collectionsOpen
+                    ? 'pointer-events-auto translate-y-0 opacity-100'
+                    : 'pointer-events-none -translate-y-1 opacity-0'
+                }`}
+              >
+                {COLLECTIONS_DROPDOWN_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    role="menuitem"
+                    onClick={() => setCollectionsOpen(false)}
+                    className="block px-5 py-2.5 text-[10px] uppercase tracking-luxe text-chocolate/80 transition-colors hover:bg-beige/70 hover:text-chocolate"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
             {NAV_LINKS.map((item) => {
               const active =
                 pathname === item.href ||
@@ -289,7 +399,35 @@ export function SiteNav({ darkHero = false }: { darkHero?: boolean }) {
             className="fixed inset-0 z-40 flex flex-col justify-between gap-6 overflow-y-auto bg-chocolate px-6 pb-8 pt-24 text-ivory sm:px-10 sm:pt-28 lg:hidden"
           >
             <div className="flex flex-col">
-              {[{ label: 'Home', href: '/' }, ...NAV_LINKS, ...HOUSE_DROPDOWN_LINKS].map((item) => (
+              <Link
+                href="/"
+                onClick={() => setOpen(false)}
+                className="border-b border-ivory/10 py-3 font-serif text-xl font-light text-ivory transition-colors hover:text-gold sm:py-3.5 sm:text-2xl"
+              >
+                Home
+              </Link>
+              <div className="border-b border-ivory/10 py-3 sm:py-3.5">
+                <Link
+                  href="/collections"
+                  onClick={() => setOpen(false)}
+                  className="block font-serif text-xl font-light text-ivory transition-colors hover:text-gold sm:text-2xl"
+                >
+                  Collections
+                </Link>
+                <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 pl-3">
+                  {COLLECTIONS_DROPDOWN_LINKS.map((sub) => (
+                    <Link
+                      key={sub.href}
+                      href={sub.href}
+                      onClick={() => setOpen(false)}
+                      className="text-[11px] uppercase tracking-[0.18em] text-gold-light/90 transition-colors hover:text-ivory"
+                    >
+                      {sub.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              {[...NAV_LINKS, ...HOUSE_DROPDOWN_LINKS].map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}

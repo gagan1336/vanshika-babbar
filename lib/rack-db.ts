@@ -46,20 +46,24 @@ function ensureRackSchema() {
     db.exec("ALTER TABLE rack_looks ADD COLUMN number TEXT NOT NULL DEFAULT '01';")
   }
 
-  // Seed or refresh sample looks if unseeded or still pointing to older look set
-  const existingFirst = db
-    .prepare('SELECT slug, image_url FROM rack_looks WHERE id = ?')
-    .get('look-01') as { slug: string; image_url: string } | undefined
-  const existingCountRow = db
-    .prepare('SELECT COUNT(*) as cnt FROM rack_looks')
-    .get() as { cnt: number } | undefined
+  // Seed or refresh sample looks if unseeded, mismatched, or using older look/tie/image set
+  const existingRows = db
+    .prepare('SELECT id, slug, image_url, components_json FROM rack_looks')
+    .all() as { id: string; slug: string; image_url: string; components_json: string }[]
+  const firstRow = existingRows.find((r) => r.id === 'look-01')
+  const needsReseed =
+    !firstRow ||
+    firstRow.image_url !== SEED_RACK_LOOKS[0].imageUrl ||
+    firstRow.slug !== SEED_RACK_LOOKS[0].slug ||
+    existingRows.length !== SEED_RACK_LOOKS.length ||
+    existingRows.some(
+      (r) =>
+        r.components_json.includes('/images/models/') ||
+        r.components_json.includes('"Accessory"') ||
+        r.components_json.includes('Silk Tie')
+    )
 
-  if (
-    !existingFirst ||
-    existingFirst.image_url !== SEED_RACK_LOOKS[0].imageUrl ||
-    existingFirst.slug !== SEED_RACK_LOOKS[0].slug ||
-    (existingCountRow?.cnt ?? 0) !== SEED_RACK_LOOKS.length
-  ) {
+  if (needsReseed) {
     db.exec('DELETE FROM rack_looks;')
     const stmt = db.prepare(`
       INSERT INTO rack_looks (

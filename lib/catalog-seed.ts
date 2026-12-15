@@ -8,10 +8,11 @@ export interface CatalogProduct {
   slug: string
   name: string
   category:
-    | 'Bespoke Suits'
-    | 'Business Styling'
-    | 'Evening & Formalwear'
-    | 'Tailored Separates'
+    | 'Sports Jackets'
+    | 'Single Breasted'
+    | 'Double Breasted'
+    | 'Shirts'
+    | 'Tailored Trousers'
   color: string
   collectionName: string
   fabricComposition: string
@@ -50,19 +51,19 @@ export const SAMPLE_PRODUCTS: CatalogProduct[] = [
   {
     slug: 'charcoal-double-breasted-peak-suit',
     name: 'The Charcoal 6×2 Double-Breasted Architecture Suit',
-    category: 'Bespoke Suits',
+    category: 'Double Breasted',
     color: 'Charcoal',
     collectionName: 'Signature Commission',
-    fabricComposition: '100% Super 130s Virgin Wool · High-Twist',
+    fabricComposition: '100% Super 160s Virgin Wool · High-Twist',
     isBlackLabel: false,
     availability: 'Made to Order',
     availableSizes: DEFAULT_SIZES,
     customizable: true,
     subtitle: 'Six-on-Two Double-Breasted · Hand-Padded Peak Lapels · Full Canvas',
     description:
-      'Cut for men who lead rooms before speaking a word. Sculpted in Super 130s charcoal worsted wool with sweeping hand-padded peak lapels, a commanding 6×2 horn-button stance, and a contoured waist that holds its clean drape from boardroom to late-evening table — tailored strictly to your coat and trouser measurements.',
+      'Cut for men who lead rooms before speaking a word. Sculpted in Super 160s charcoal worsted wool with sweeping hand-padded peak lapels, a commanding 6×2 horn-button stance, and a contoured waist that holds its clean drape from boardroom to late-evening table — tailored strictly to your coat and trouser measurements.',
     fabricNote:
-      'High-recovery Super 130s charcoal worsted twill milled for breathable, crease-resilient structure across Dubai & New Delhi.',
+      'High-recovery Super 160s charcoal worsted twill milled for breathable, crease-resilient structure across Dubai & New Delhi.',
     deliveryNote:
       'Pattern drafted within 48 hours · Tailored in 4–5 weeks with 2 private fittings (Dubai & New Delhi) or insured door-to-door courier.',
     returnNote:
@@ -83,7 +84,7 @@ export const SAMPLE_PRODUCTS: CatalogProduct[] = [
   {
     slug: 'sample-double-breasted-espresso-suit',
     name: 'Sample Look 01 — The Heritage Double-Breasted',
-    category: 'Bespoke Suits',
+    category: 'Double Breasted',
     color: 'Espresso',
     collectionName: 'Black Label',
     fabricComposition: '100% Super 150s Italian Worsted Wool',
@@ -109,7 +110,7 @@ export const SAMPLE_PRODUCTS: CatalogProduct[] = [
   {
     slug: 'sample-ivory-linen-bespoke-jacket',
     name: 'Sample Look 02 — The Ivory Summer Jacket',
-    category: 'Business Styling',
+    category: 'Sports Jackets',
     color: 'Ivory',
     collectionName: 'Executive Travel',
     fabricComposition: '55% Irish Linen · 45% Virgin Wool',
@@ -135,7 +136,7 @@ export const SAMPLE_PRODUCTS: CatalogProduct[] = [
   {
     slug: 'sample-teal-silk-blend-blazer',
     name: 'Sample Look 03 — The Atelier Peak-Lapel Blazer',
-    category: 'Evening & Formalwear',
+    category: 'Sports Jackets',
     color: 'Teal',
     collectionName: 'Evening Salon',
     fabricComposition: '60% Mulberry Silk · 40% Irish Linen',
@@ -161,7 +162,7 @@ export const SAMPLE_PRODUCTS: CatalogProduct[] = [
   {
     slug: 'sample-rose-evening-jacket',
     name: 'Sample Look 04 — The Salon Evening Jacket',
-    category: 'Evening & Formalwear',
+    category: 'Sports Jackets',
     color: 'Rose',
     collectionName: 'Black Label',
     fabricComposition: '85% Worsted Wool · 15% Mulberry Silk',
@@ -187,7 +188,7 @@ export const SAMPLE_PRODUCTS: CatalogProduct[] = [
   {
     slug: 'sample-indigo-textured-business-jacket',
     name: 'Sample Look 05 — The Executive Patch-Pocket Jacket',
-    category: 'Business Styling',
+    category: 'Sports Jackets',
     color: 'Navy',
     collectionName: 'Executive Travel',
     fabricComposition: '100% Super 130s Italian Worsted Wool',
@@ -213,7 +214,7 @@ export const SAMPLE_PRODUCTS: CatalogProduct[] = [
   {
     slug: 'sample-cream-pleated-trouser',
     name: 'Sample Look 06 — The High-Rise Pleated Trouser',
-    category: 'Tailored Separates',
+    category: 'Tailored Trousers',
     color: 'Ivory',
     collectionName: 'House Signature',
     fabricComposition: '70% Long-Staple Cotton · 30% Virgin Wool',
@@ -239,7 +240,7 @@ export const SAMPLE_PRODUCTS: CatalogProduct[] = [
   {
     slug: 'sample-espresso-three-piece-suit',
     name: 'Sample Look 07 — The Three-Piece Executive Suit',
-    category: 'Bespoke Suits',
+    category: 'Single Breasted',
     color: 'Espresso',
     collectionName: 'Black Label',
     fabricComposition: '100% Super 150s Italian Worsted Wool',
@@ -265,7 +266,7 @@ export const SAMPLE_PRODUCTS: CatalogProduct[] = [
   {
     slug: 'sample-sandstone-travel-suit',
     name: 'Sample Look 08 — The Sandstone Travel Suit',
-    category: 'Business Styling',
+    category: 'Single Breasted',
     color: 'Sand',
     collectionName: 'Executive Travel',
     fabricComposition: '100% High-Twist Tropical Wool',
@@ -291,7 +292,7 @@ export const SAMPLE_PRODUCTS: CatalogProduct[] = [
   {
     slug: 'sample-midnight-ceremonial-tuxedo',
     name: 'Sample Look 09 — The Ceremonial Dinner Suit',
-    category: 'Evening & Formalwear',
+    category: 'Single Breasted',
     color: 'Black',
     collectionName: 'Black Label',
     fabricComposition: '100% Italian Barathea & Silk Satin',
@@ -317,7 +318,7 @@ export const SAMPLE_PRODUCTS: CatalogProduct[] = [
   {
     slug: 'sample-capsule-wardrobe-commission',
     name: 'Sample Look 10 — The Curated Wardrobe Edit',
-    category: 'Tailored Separates',
+    category: 'Single Breasted',
     color: 'Charcoal',
     collectionName: 'Executive Travel',
     fabricComposition: '100% Super 130s Italian Worsted Wool',
@@ -339,5 +340,92 @@ export const SAMPLE_PRODUCTS: CatalogProduct[] = [
     isSample: true,
     isFeatured: false,
     sortOrder: 10,
+  },
+  {
+    slug: 'architectural-ivory-poplin-shirt',
+    name: 'The Architectural Ivory Two-Fold Poplin Shirt',
+    category: 'Shirts',
+    color: 'Ivory',
+    collectionName: 'House Signature',
+    fabricComposition: '100% Two-Fold Giza Cotton Poplin · 140/2',
+    isBlackLabel: false,
+    availability: 'Made to Order',
+    availableSizes: ['38', '39', '40', '41', '42', '44'],
+    customizable: true,
+    subtitle: 'Open Spread Collar · Mother-of-Pearl Buttons · Single-Needle Stitched',
+    description:
+      'Cut with a softly fused spread collar that frames double-breasted and single-breasted lapels with clean open-collar drape. Milled in two-fold Giza poplin with 22-stitches-per-inch side seams and thick Australian mother-of-pearl buttons tailored to your neck, chest, and sleeve measurements.',
+    fabricNote:
+      'Crisp 140/2 two-ply long-staple cotton woven for breathable comfort and luminous matte structure across Dubai & New Delhi.',
+    deliveryNote:
+      'Cut and single-needle finished within 10–14 days with complimentary collar-roll refinement in Dubai or New Delhi.',
+    returnNote:
+      'Complimentary fit guarantee — collar ease, cuff circumference, and sleeve length refined until spotless.',
+    priceDisplay: 'AED 890',
+    priceAmount: 890,
+    currency: 'AED',
+    imageUrl: '/images/shirts/ivory-poplin-shirt.jpg',
+    galleryImages: ['/images/shirts/ivory-poplin-shirt.jpg', '/images/process-fabric.png'],
+    isSample: false,
+    isFeatured: false,
+    sortOrder: 11,
+  },
+  {
+    slug: 'sepia-bengal-stripe-shirt',
+    name: 'The Sepia Bengal-Stripe Sartorial Shirt',
+    category: 'Shirts',
+    color: 'Sand',
+    collectionName: 'Executive Travel',
+    fabricComposition: '100% Two-Fold Giza Cotton · Fine Stripe',
+    isBlackLabel: false,
+    availability: 'Made to Order',
+    availableSizes: ['38', '39', '40', '41', '42', '44'],
+    customizable: true,
+    subtitle: 'Balanced Spread Collar · Split Back Yoke · Bevel Cuffs',
+    description:
+      'Warm sepia and espresso hairline stripes engineered to bridge linen safari jackets and worsted boardroom suits effortlessly. Hand-set split back yoke for unrestricted shoulder movement, finished with thick mother-of-pearl buttons.',
+    fabricNote:
+      'Fine-yarn striped cotton poplin balancing crisp collar roll against breathable summer weight.',
+    deliveryNote:
+      'Cut and single-needle finished within 10–14 days with complimentary collar-roll refinement in Dubai or New Delhi.',
+    returnNote:
+      'Complimentary fit guarantee — collar ease, cuff circumference, and sleeve length refined until spotless.',
+    priceDisplay: 'AED 920',
+    priceAmount: 920,
+    currency: 'AED',
+    imageUrl: '/images/shirts/sepia-stripe-shirt.jpg',
+    galleryImages: ['/images/shirts/sepia-stripe-shirt.jpg', '/images/craft-handstitch.png'],
+    isSample: false,
+    isFeatured: false,
+    sortOrder: 12,
+  },
+  {
+    slug: 'riviera-sky-twill-shirt',
+    name: 'The Riviera Sky Fine-Twill Shirt',
+    category: 'Shirts',
+    color: 'Navy',
+    collectionName: 'Executive Travel',
+    fabricComposition: '100% Sea-Island Blend Micro-Twill',
+    isBlackLabel: false,
+    availability: 'Made to Order',
+    availableSizes: ['38', '39', '40', '41', '42', '44'],
+    customizable: true,
+    subtitle: 'Soft Roll Collar · Gusseted Side Hem · Boardroom Travel Weight',
+    description:
+      'Woven in a diagonal sky-blue micro-twill with tonal depth that flatters charcoal peak lapels and earth-toned sports jackets alike. Tailored for an immaculate open-collar frame from morning flights to private dinners.',
+    fabricNote:
+      'High-recovery micro-twill weave that resists travel creasing while remaining soft against skin in warm climates.',
+    deliveryNote:
+      'Cut and single-needle finished within 10–14 days with complimentary collar-roll refinement in Dubai or New Delhi.',
+    returnNote:
+      'Complimentary fit guarantee — collar ease, cuff circumference, and sleeve length refined until spotless.',
+    priceDisplay: 'AED 950',
+    priceAmount: 950,
+    currency: 'AED',
+    imageUrl: '/images/shirts/sky-twill-shirt.jpg',
+    galleryImages: ['/images/shirts/sky-twill-shirt.jpg', '/images/craft-fitting.png'],
+    isSample: false,
+    isFeatured: false,
+    sortOrder: 13,
   },
 ]

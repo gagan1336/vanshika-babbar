@@ -363,7 +363,7 @@ export function getDb(): DatabaseSync {
     `)
     const updateMeta = db.prepare(`
       UPDATE products
-      SET color = ?, collection_name = ?, fabric_composition = ?, is_black_label = ?,
+      SET category = ?, color = ?, collection_name = ?, fabric_composition = ?, is_black_label = ?,
           availability = ?, available_sizes_json = ?, customizable = ?,
           delivery_note = ?, return_note = ?, gallery_images_json = ?,
           price_display = CASE WHEN ? = 1 THEN 'Black Label · Private Pricing' ELSE price_display END,
@@ -406,6 +406,7 @@ export function getDb(): DatabaseSync {
         now
       )
       updateMeta.run(
+        item.category,
         item.color,
         item.collectionName,
         item.fabricComposition,

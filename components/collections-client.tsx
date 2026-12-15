@@ -44,12 +44,31 @@ export function CollectionsClient({
     setHydrated(true)
   }, [])
 
+  useEffect(() => {
+    setSelectedCategory(initialCategory)
+  }, [initialCategory])
+
   const bagCount = hydrated ? items.reduce((acc, item) => acc + item.qty, 0) : 0
 
-  const categories = useMemo(
-    () => ['All', ...Array.from(new Set(products.map((p) => p.category)))],
-    [products]
-  )
+  const categories = useMemo(() => {
+    const preferredOrder = [
+      'Sports Jackets',
+      'Single Breasted',
+      'Double Breasted',
+      'Shirts',
+      'Tailored Trousers',
+    ]
+    const unique = Array.from(new Set(products.map((p) => p.category)))
+    unique.sort((a, b) => {
+      const ia = preferredOrder.indexOf(a)
+      const ib = preferredOrder.indexOf(b)
+      if (ia !== -1 && ib !== -1) return ia - ib
+      if (ia !== -1) return -1
+      if (ib !== -1) return 1
+      return a.localeCompare(b)
+    })
+    return ['All', ...unique]
+  }, [products])
   const colors = useMemo(
     () => ['All', ...Array.from(new Set(products.map((p) => p.color)))],
     [products]
@@ -302,7 +321,7 @@ export function CollectionsClient({
                 onClick={clearFilters}
                 className="border border-[#3d2419] bg-[#3d2419] px-6 py-3 text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#faf7f2] hover:bg-[#1c100b]"
               >
-                View All Suits
+                View All Silhouettes
               </button>
               <Link
                 href="/design"
