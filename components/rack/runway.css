@@ -194,10 +194,12 @@
   -webkit-font-smoothing: antialiased;
 }
 
-.rw button,
-.rw input,
-.rw select {
-  font: inherit;
+@layer base {
+  .rw button,
+  .rw input,
+  .rw select {
+    font: inherit;
+  }
 }
 
 .rw__sticky {

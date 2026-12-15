@@ -4,11 +4,12 @@ import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowRight,
-  Check,
   Lock,
   ShieldCheck,
   ShoppingBag,
+  SlidersHorizontal,
   Sparkles,
+  X,
 } from 'lucide-react'
 import type { CatalogProduct } from '@/lib/catalog-seed'
 import { useStoreCartStore } from '@/lib/use-store-cart'
@@ -19,7 +20,7 @@ interface CollectionsClientProps {
   initialCategory?: string
 }
 
-const FLAGSHIP_ANGLES = ['Front Detail', 'Full Silhouette', 'Tailored Back'] as const
+type SortMode = 'curated' | 'price-desc' | 'price-asc'
 
 export function CollectionsClient({
   products,
@@ -29,10 +30,11 @@ export function CollectionsClient({
   const [selectedColor, setSelectedColor] = useState<string>('All')
   const [selectedComposition, setSelectedComposition] = useState<string>('All')
   const [selectedAvailability, setSelectedAvailability] = useState<string>('All')
+  const [sortMode, setSortMode] = useState<SortMode>('curated')
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const [cardAngleMap, setCardAngleMap] = useState<Record<string, number>>({})
   const [pricingProduct, setPricingProduct] = useState<CatalogProduct | null>(null)
   const [hydrated, setHydrated] = useState(false)
-  const [flagshipImgIdx, setFlagshipImgIdx] = useState(0)
-  const [flagshipSize, setFlagshipSize] = useState('40')
 
   const items = useStoreCartStore((s) => s.items)
   const addItem = useStoreCartStore((s) => s.addItem)
@@ -55,9 +57,7 @@ export function CollectionsClient({
   const compositions = useMemo(
     () => [
       'All',
-      ...Array.from(
-        new Set(products.map((p) => p.fabricComposition || p.fabricNote))
-      ),
+      ...Array.from(new Set(products.map((p) => p.fabricComposition || p.fabricNote))),
     ],
     [products]
   )
@@ -66,8 +66,15 @@ export function CollectionsClient({
     [products]
   )
 
+  const fineFilterCount =
+    (selectedColor !== 'All' ? 1 : 0) +
+    (selectedComposition !== 'All' ? 1 : 0) +
+    (selectedAvailability !== 'All' ? 1 : 0)
+
+  const hasActiveFilters = selectedCategory !== 'All' || fineFilterCount > 0
+
   const filtered = useMemo(() => {
-    return products.filter((p) => {
+    const base = products.filter((p) => {
       if (selectedCategory !== 'All' && p.category !== selectedCategory) return false
       if (selectedColor !== 'All' && p.color !== selectedColor) return false
       const comp = p.fabricComposition || p.fabricNote
@@ -75,35 +82,29 @@ export function CollectionsClient({
       if (selectedAvailability !== 'All' && p.availability !== selectedAvailability) return false
       return true
     })
-  }, [products, selectedCategory, selectedColor, selectedComposition, selectedAvailability])
 
-  const flagshipProduct = useMemo(
-    () =>
-      products.find((p) => p.slug === 'charcoal-double-breasted-peak-suit') ||
-      products.find((p) => !p.isSample && p.priceAmount !== null) ||
-      null,
-    [products]
-  )
+    if (sortMode === 'curated') return base
 
-  const showFlagshipSpotlight = Boolean(
-    flagshipProduct &&
-      selectedCategory === 'All' &&
-      selectedColor === 'All' &&
-      selectedComposition === 'All' &&
-      selectedAvailability === 'All'
-  )
-
-  const hasActiveFilters =
-    selectedCategory !== 'All' ||
-    selectedColor !== 'All' ||
-    selectedComposition !== 'All' ||
-    selectedAvailability !== 'All'
+    return [...base].sort((a, b) => {
+      const pa = a.priceAmount ?? (a.isBlackLabel ? 999999 : 0)
+      const pb = b.priceAmount ?? (b.isBlackLabel ? 999999 : 0)
+      return sortMode === 'price-desc' ? pb - pa : pa - pb
+    })
+  }, [
+    products,
+    selectedCategory,
+    selectedColor,
+    selectedComposition,
+    selectedAvailability,
+    sortMode,
+  ])
 
   function clearFilters() {
     setSelectedCategory('All')
     setSelectedColor('All')
     setSelectedComposition('All')
     setSelectedAvailability('All')
+    setSortMode('curated')
   }
 
   function handleQuickReserve(product: CatalogProduct, size = '40') {
@@ -111,276 +112,174 @@ export function CollectionsClient({
     setCartOpen(true)
   }
 
-  const flagshipGallery =
-    flagshipProduct && flagshipProduct.galleryImages.length > 0
-      ? flagshipProduct.galleryImages
-      : flagshipProduct
-        ? [flagshipProduct.imageUrl]
-        : []
-
   return (
-    <section className="py-10 sm:py-12 md:py-16">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-12">
-        {/* Flagship Release Showcase */}
-        {showFlagshipSpotlight && flagshipProduct && (
-          <div className="mb-12 overflow-hidden border-2 border-[#3d2419]/25 bg-[#fdfbf8] shadow-[0_24px_60px_-34px_rgba(42,24,16,0.35)] sm:mb-14">
-            <div className="grid lg:grid-cols-12">
-              {/* Multi-Angle Photo Panel */}
-              <div className="bg-[#f3eae0] p-3.5 sm:p-6 lg:col-span-6">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-                  <Link
-                    href={`/collections/${flagshipProduct.slug}`}
-                    className="group relative aspect-[3/4] overflow-hidden border border-[#3d2419]/15 bg-[#efe6da] sm:col-span-9"
+    <section className="py-6 sm:py-8 md:py-10">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
+        {/* Compact Unified Storefront Toolbar */}
+        <div className="mb-6 space-y-3 border-b border-[#dfd1c2] pb-4">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            {/* Category Tabs — Scrollable on Phone, Clean Wrap on Desktop */}
+            <div
+              className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0"
+              role="tablist"
+              aria-label="Suit collections filter"
+            >
+              {categories.map((cat) => {
+                const active = selectedCategory === cat
+                const count =
+                  cat === 'All'
+                    ? products.length
+                    : products.filter((p) => p.category === cat).length
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`shrink-0 border px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors sm:px-3.5 sm:py-2 ${
+                      active
+                        ? 'border-[#3d2419] bg-[#3d2419] text-[#faf7f2]'
+                        : 'border-[#dfd1c2] bg-[#fdfbf8] text-[#5c4337] hover:border-[#3d2419] hover:text-[#3d2419]'
+                    }`}
                   >
-                    <img
-                      src={flagshipGallery[flagshipImgIdx] || flagshipProduct.imageUrl}
-                      alt={`${flagshipProduct.name} — ${FLAGSHIP_ANGLES[flagshipImgIdx] || 'View'}`}
-                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
-                    />
-                    <span className="absolute left-3 top-3 border border-[#d6b680]/60 bg-[#1c100b]/95 px-2.5 py-1 text-[8.5px] font-medium uppercase tracking-[0.18em] text-[#d6b680] sm:left-3.5 sm:top-3.5 sm:px-3 sm:text-[9px] sm:tracking-[0.22em]">
-                      Flagship Release · Current Mill Allocation
-                    </span>
-                    <span className="absolute bottom-3 right-3 bg-[#faf7f2]/92 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-[#3d2419] sm:bottom-3.5 sm:right-3.5">
-                      {FLAGSHIP_ANGLES[flagshipImgIdx] || `Angle ${flagshipImgIdx + 1}`}
-                    </span>
-                  </Link>
-
-                  <div className="grid grid-cols-3 gap-2.5 sm:col-span-3 sm:flex sm:flex-col sm:gap-3">
-                    {flagshipGallery.map((imgSrc, idx) => {
-                      const active = flagshipImgIdx === idx
-                      return (
-                        <button
-                          key={`${imgSrc}-${idx}`}
-                          type="button"
-                          onClick={() => setFlagshipImgIdx(idx)}
-                          aria-label={`View ${FLAGSHIP_ANGLES[idx] || `angle ${idx + 1}`}`}
-                          className={`group relative aspect-[3/4] overflow-hidden border bg-[#efe6da] transition-all sm:aspect-auto sm:flex-1 ${
-                            active
-                              ? 'border-[#3d2419] ring-1 ring-[#3d2419]'
-                              : 'border-[#dfd1c2] opacity-75 hover:opacity-100'
-                          }`}
-                        >
-                          <img
-                            src={imgSrc}
-                            alt={`${flagshipProduct.name} ${FLAGSHIP_ANGLES[idx] || ''}`}
-                            className="h-full w-full object-cover object-top"
-                          />
-                          <span className="absolute inset-x-0 bottom-0 bg-[#1c100b]/78 py-1 text-center text-[8px] uppercase tracking-[0.16em] text-[#faf7f2]">
-                            {FLAGSHIP_ANGLES[idx] || `View ${idx + 1}`}
-                          </span>
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-              </div>
-
-              {/* Persuasive Conversion Column */}
-              <div className="flex flex-col justify-between border-t border-[#dfd1c2] p-5 sm:p-8 lg:col-span-6 lg:border-l lg:border-t-0 lg:p-10">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-medium uppercase tracking-[0.24em] text-[#a57c45]">
-                    <span>Signature Commission · 6×2 Double-Breasted</span>
-                    <span className="text-[#3d2419]">{flagshipProduct.availability}</span>
-                  </div>
-
-                  <Link href={`/collections/${flagshipProduct.slug}`}>
-                    <h2 className="mt-3 font-serif text-3xl font-light leading-[1.1] text-[#3d2419] transition-colors hover:text-[#a57c45] sm:text-4xl">
-                      {flagshipProduct.name}
-                    </h2>
-                  </Link>
-
-                  <div className="mt-4 flex flex-wrap items-baseline gap-4 border-y border-[#dfd1c2] py-4">
-                    <span className="font-serif text-3xl font-normal text-[#3d2419]">
-                      {flagshipProduct.priceDisplay}
-                    </span>
-                    <span className="text-xs text-[#6d5447]">
-                      Includes custom pattern drafting, full-canvas structure &amp; 2 fittings
-                    </span>
-                  </div>
-
-                  <p className="mt-4 text-sm leading-[1.8] text-[#5c4337]">
-                    {flagshipProduct.description}
-                  </p>
-
-                  <ul className="mt-5 space-y-2.5 text-xs text-[#3d2419]">
-                    <li className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#a57c45]" strokeWidth={2} />
-                      <span>
-                        <strong>Authority Proportion:</strong> Hand-padded peak lapels broaden the chest line while the 6×2 button placement tapers the waist cleanly.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#a57c45]" strokeWidth={2} />
-                      <span>
-                        <strong>Crease-Resilient Drape:</strong> High-twist Super 130s virgin wool transitions smoothly from boardroom travel to formal evenings.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#a57c45]" strokeWidth={2} />
-                      <span>
-                        <strong>Fit Guarantee:</strong> Head cutter verifies all coat and trouser measurements before cutting begins.
-                      </span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="mt-7 space-y-4 border-t border-[#dfd1c2] pt-6">
-                  <div>
-                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] text-[#6d5447] sm:tracking-[0.2em]">
-                      <span>Quick Reserve Base Size</span>
-                      <Link
-                        href={`/collections/${flagshipProduct.slug}`}
-                        className="text-[#3d2419] underline decoration-[#c19a5b] underline-offset-4 hover:text-[#a57c45]"
-                      >
-                        Enter Exact Measurements Instead →
-                      </Link>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {flagshipProduct.availableSizes.map((sz) => (
-                        <button
-                          key={sz}
-                          type="button"
-                          onClick={() => setFlagshipSize(sz)}
-                          className={`min-w-[46px] border px-3 py-2 text-xs font-medium transition-colors ${
-                            flagshipSize === sz
-                              ? 'border-[#3d2419] bg-[#3d2419] text-[#faf7f2]'
-                              : 'border-[#dfd1c2] bg-[#faf7f2] text-[#3d2419] hover:border-[#3d2419]'
-                          }`}
-                        >
-                          {sz}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <button
-                      type="button"
-                      onClick={() => handleQuickReserve(flagshipProduct, flagshipSize)}
-                      className="inline-flex items-center justify-center gap-2 border border-[#1c100b] bg-[#1c100b] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-[#d6b680] transition-colors hover:bg-[#3d2419] hover:text-[#faf7f2]"
-                    >
-                      <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.6} />
-                      <span>Reserve Size {flagshipSize} · Buy Now</span>
-                    </button>
-                    <Link
-                      href={`/collections/${flagshipProduct.slug}`}
-                      className="inline-flex items-center justify-center gap-2 border border-[#3d2419] bg-[#faf7f2] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-[#3d2419] transition-colors hover:bg-[#3d2419] hover:text-[#faf7f2]"
-                    >
-                      <span>Customise Fit &amp; Measurements</span>
-                      <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    </Link>
-                  </div>
-
-                  <p className="flex items-center gap-2 text-[11px] text-[#6d5447]">
-                    <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#a57c45]" strokeWidth={1.6} />
-                    <span>
-                      Personal concierge confirms fabric bolt &amp; fit schedule before invoicing · Zero obligation preview.
-                    </span>
-                  </p>
-                </div>
-              </div>
+                    {cat} <span className="opacity-65">({count})</span>
+                  </button>
+                )
+              })}
             </div>
-          </div>
-        )}
 
-        {/* Quick Category Tabs */}
-        <div className="mb-6 flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Suit collections filter">
-            {categories.map((cat) => {
-              const active = selectedCategory === cat
-              return (
+            {/* Right Controls: Sort, Filter Drawer Toggle, Bag */}
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
+              <div className="flex items-center gap-2">
+                <label htmlFor="store-sort" className="sr-only">
+                  Sort silhouettes
+                </label>
+                <select
+                  id="store-sort"
+                  value={sortMode}
+                  onChange={(e) => setSortMode(e.target.value as SortMode)}
+                  className="border border-[#dfd1c2] bg-[#fdfbf8] px-3 py-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#3d2419] focus:border-[#3d2419] focus:outline-none"
+                >
+                  <option value="curated">Sort: Curated</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="price-asc">Price: Low to High</option>
+                </select>
+
                 <button
-                  key={cat}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`border px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.18em] transition-colors sm:px-4 sm:tracking-[0.2em] ${
-                    active
-                      ? 'border-[#3d2419] bg-[#3d2419] text-[#faf7f2]'
-                      : 'border-[#dfd1c2] bg-[#fdfbf8] text-[#5c4337] hover:border-[#3d2419] hover:text-[#3d2419]'
+                  onClick={() => setFiltersOpen((v) => !v)}
+                  aria-expanded={filtersOpen}
+                  className={`inline-flex items-center gap-1.5 border px-3 py-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                    filtersOpen || fineFilterCount > 0
+                      ? 'border-[#3d2419] bg-[#efe6da] text-[#3d2419]'
+                      : 'border-[#dfd1c2] bg-[#fdfbf8] text-[#5c4337] hover:border-[#3d2419]'
                   }`}
                 >
-                  {cat}
+                  <SlidersHorizontal className="h-3 w-3" strokeWidth={1.6} />
+                  <span>Filter{fineFilterCount > 0 ? ` (${fineFilterCount})` : ''}</span>
                 </button>
-              )
-            })}
-          </div>
+              </div>
 
-          <button
-            type="button"
-            onClick={() => setCartOpen(true)}
-            className="inline-flex items-center justify-center gap-2 border border-[#3d2419] bg-[#3d2419] px-5 py-2.5 text-[10px] uppercase tracking-[0.22em] text-[#faf7f2] transition-colors hover:border-[#2a1810] hover:bg-[#2a1810]"
-          >
-            <ShoppingBag className="h-3.5 w-3.5 text-[#d6b680]" strokeWidth={1.5} />
-            <span>Store Bag ({bagCount})</span>
-          </button>
-        </div>
-
-        {/* Fine Filter Bar */}
-        <div className="mb-10 flex flex-col gap-4 border-b border-[#dfd1c2] pb-7 lg:flex-row lg:items-end lg:justify-between">
-          <div className="grid flex-1 gap-4 sm:grid-cols-3">
-            <div>
-              <label className="mb-1.5 block text-[10px] uppercase tracking-[0.22em] text-[#6d5447]">
-                Colour
-              </label>
-              <select
-                value={selectedColor}
-                onChange={(e) => setSelectedColor(e.target.value)}
-                className="w-full border border-[#3d2419]/25 bg-[#fdfbf8] px-3.5 py-2.5 text-xs uppercase tracking-[0.14em] text-[#3d2419] focus:border-[#3d2419] focus:outline-none"
+              <button
+                type="button"
+                onClick={() => setCartOpen(true)}
+                className="inline-flex items-center gap-2 border border-[#3d2419] bg-[#3d2419] px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#faf7f2] transition-colors hover:bg-[#1c100b]"
               >
-                {colors.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="mb-1.5 block text-[10px] uppercase tracking-[0.22em] text-[#6d5447]">
-                Fabric Composition
-              </label>
-              <select
-                value={selectedComposition}
-                onChange={(e) => setSelectedComposition(e.target.value)}
-                className="w-full border border-[#3d2419]/25 bg-[#fdfbf8] px-3.5 py-2.5 text-xs uppercase tracking-[0.14em] text-[#3d2419] focus:border-[#3d2419] focus:outline-none"
-              >
-                {compositions.map((comp) => (
-                  <option key={comp} value={comp}>
-                    {comp}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="mb-1.5 block text-[10px] uppercase tracking-[0.22em] text-[#6d5447]">
-                Availability
-              </label>
-              <select
-                value={selectedAvailability}
-                onChange={(e) => setSelectedAvailability(e.target.value)}
-                className="w-full border border-[#3d2419]/25 bg-[#fdfbf8] px-3.5 py-2.5 text-xs uppercase tracking-[0.14em] text-[#3d2419] focus:border-[#3d2419] focus:outline-none"
-              >
-                {availabilities.map((av) => (
-                  <option key={av} value={av}>
-                    {av}
-                  </option>
-                ))}
-              </select>
+                <ShoppingBag className="h-3.5 w-3.5 text-[#d6b680]" strokeWidth={1.6} />
+                <span>Bag ({bagCount})</span>
+              </button>
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4 lg:justify-end">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-[#6d5447]">
-              Showing {filtered.length} of {products.length} Silhouettes
+          {/* Expandable Fine Filter Bar */}
+          {filtersOpen && (
+            <div className="grid gap-3 border border-[#dfd1c2] bg-[#fdfbf8] p-3.5 sm:grid-cols-4 sm:items-end">
+              <div>
+                <label className="mb-1 block text-[9.5px] uppercase tracking-[0.2em] text-[#6d5447]">
+                  Colour
+                </label>
+                <select
+                  value={selectedColor}
+                  onChange={(e) => setSelectedColor(e.target.value)}
+                  className="w-full border border-[#dfd1c2] bg-white px-3 py-2 text-xs text-[#3d2419] focus:border-[#3d2419] focus:outline-none"
+                >
+                  {colors.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-[9.5px] uppercase tracking-[0.2em] text-[#6d5447]">
+                  Fabric Composition
+                </label>
+                <select
+                  value={selectedComposition}
+                  onChange={(e) => setSelectedComposition(e.target.value)}
+                  className="w-full border border-[#dfd1c2] bg-white px-3 py-2 text-xs text-[#3d2419] focus:border-[#3d2419] focus:outline-none"
+                >
+                  {compositions.map((comp) => (
+                    <option key={comp} value={comp}>
+                      {comp}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-[9.5px] uppercase tracking-[0.2em] text-[#6d5447]">
+                  Availability
+                </label>
+                <select
+                  value={selectedAvailability}
+                  onChange={(e) => setSelectedAvailability(e.target.value)}
+                  className="w-full border border-[#dfd1c2] bg-white px-3 py-2 text-xs text-[#3d2419] focus:border-[#3d2419] focus:outline-none"
+                >
+                  {availabilities.map((av) => (
+                    <option key={av} value={av}>
+                      {av}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 pt-1 sm:justify-end">
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="border border-[#dfd1c2] bg-[#f3eae0] px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.16em] text-[#3d2419] hover:border-[#3d2419]"
+                >
+                  Reset All
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFiltersOpen(false)}
+                  aria-label="Close filters"
+                  className="border border-[#dfd1c2] p-2 text-[#6d5447] hover:text-[#3d2419]"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Subtle Status & Risk-Reversal Micro-Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-[#6d5447]">
+            <span>
+              Showing <strong className="font-medium text-[#3d2419]">{filtered.length}</strong> of{' '}
+              {products.length} Silhouettes ·{' '}
+              <span className="text-[#8a6534]">
+                No online charge today — concierge verifies measurements first
+              </span>
             </span>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={clearFilters}
-                className="text-[10px] uppercase tracking-[0.2em] text-[#a57c45] underline underline-offset-4 hover:text-[#3d2419]"
+                className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#a57c45] underline underline-offset-4 hover:text-[#3d2419]"
               >
                 Reset Filters
               </button>
@@ -388,175 +287,222 @@ export function CollectionsClient({
           </div>
         </div>
 
-        {/* Product Grid */}
+        {/* Full-View Boutique Catalog Grid */}
         {filtered.length === 0 ? (
-          <div className="border border-sand-line bg-[#fbf9f5] px-6 py-16 text-center">
-            <p className="font-serif text-3xl text-chocolate">
+          <div className="border border-[#dfd1c2] bg-[#fbf9f5] px-6 py-14 text-center">
+            <p className="font-serif text-2xl text-[#3d2419] sm:text-3xl">
               No pieces match those filters.
             </p>
-            <p className="mx-auto mt-3 max-w-md text-sm text-espresso">
-              Reset your filters to view the full house store, or commission a suit tailored exclusively around your vision.
+            <p className="mx-auto mt-2.5 max-w-md text-xs leading-relaxed text-[#5c4337] sm:text-sm">
+              Reset your filters to browse the full house collection, or configure a custom silhouette from scratch.
             </p>
-            <div className="mt-7 flex flex-wrap justify-center gap-4">
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
               <button
                 type="button"
                 onClick={clearFilters}
-                className="border border-chocolate bg-chocolate px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-ivory hover:border-gold-deep hover:bg-gold-deep"
+                className="border border-[#3d2419] bg-[#3d2419] px-6 py-3 text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#faf7f2] hover:bg-[#1c100b]"
               >
                 View All Suits
               </button>
               <Link
-                href="/appointments"
-                className="border border-sand-line px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-chocolate hover:border-chocolate"
+                href="/design"
+                className="border border-[#dfd1c2] px-6 py-3 text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#3d2419] hover:border-[#3d2419]"
               >
-                Book Private Appointment
+                Open Custom Studio
               </Link>
             </div>
           </div>
         ) : (
-          <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4 xl:gap-6">
             {filtered.map((item) => {
-              const altImage =
-                item.galleryImages.length > 1 && item.galleryImages[1] !== item.imageUrl
-                  ? item.galleryImages[1]
-                  : null
+              const gallery =
+                item.galleryImages.length > 0 ? item.galleryImages : [item.imageUrl]
+              const activeAngle = cardAngleMap[item.slug] ?? 0
+              const primarySrc = gallery[activeAngle] || item.imageUrl
+              const hoverAlt =
+                gallery.length > 1 && activeAngle === 0 ? gallery[1] : null
               const isDirectListing = !item.isSample && item.priceAmount !== null
+
               return (
                 <article
                   key={item.slug}
-                  className={`group flex flex-col border bg-[#fdfbf8] transition-all duration-300 hover:-translate-y-0.5 ${
+                  className={`group flex flex-col border bg-[#fdfbf8] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-26px_rgba(42,24,16,0.4)] ${
                     isDirectListing
-                      ? 'border-[#c19a5b]/70 hover:border-[#3d2419]'
-                      : 'border-[#3d2419]/20 hover:border-[#3d2419]'
+                      ? 'border-[#c19a5b] ring-1 ring-[#c19a5b]/25'
+                      : 'border-[#dfd1c2] hover:border-[#3d2419]'
                   }`}
                 >
-                  <Link
-                    href={`/collections/${item.slug}`}
-                    className="relative aspect-[3/4] overflow-hidden bg-[#f3eae0]"
-                  >
-                    <img
-                      src={item.imageUrl}
-                      alt={item.name}
-                      loading="lazy"
-                      className={`h-full w-full object-cover object-top transition-all duration-700 ${
-                        altImage ? 'group-hover:opacity-0' : 'group-hover:scale-[1.03]'
-                      }`}
-                    />
-                    {altImage && (
+                  {/* Visual Window with Multi-Angle Dots */}
+                  <div className="relative aspect-[3/4] overflow-hidden bg-[#f3eae0]">
+                    <Link href={`/collections/${item.slug}`} className="block h-full w-full">
                       <img
-                        src={altImage}
-                        alt={`${item.name} — alternate view`}
+                        src={primarySrc}
+                        alt={item.name}
                         loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
+                        className={`h-full w-full object-cover object-top transition-all duration-700 ${
+                          hoverAlt ? 'group-hover:opacity-0' : 'group-hover:scale-[1.03]'
+                        }`}
                       />
-                    )}
+                      {hoverAlt && (
+                        <img
+                          src={hoverAlt}
+                          alt={`${item.name} — alternate view`}
+                          loading="lazy"
+                          className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
+                        />
+                      )}
+                    </Link>
+
+                    {/* Top Badge */}
                     <span
-                      className={`absolute right-4 top-4 border px-3 py-1 text-[9px] font-medium uppercase tracking-[0.22em] ${
+                      className={`pointer-events-none absolute left-2 top-2 border px-2 py-0.5 text-[8px] font-medium uppercase tracking-[0.14em] sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[9px] sm:tracking-[0.18em] ${
                         item.isBlackLabel
                           ? 'border-[#d6b680]/60 bg-[#180d09] text-[#d6b680]'
                           : isDirectListing
                             ? 'border-[#d6b680]/60 bg-[#1c100b] text-[#d6b680]'
-                            : 'border-[#c19a5b]/50 bg-[#3d2419] text-[#faf7f2]'
+                            : 'border-[#c19a5b]/40 bg-[#3d2419]/90 text-[#faf7f2]'
                       }`}
                     >
                       {item.isBlackLabel
                         ? 'Black Label'
                         : isDirectListing
-                          ? 'Flagship · Made to Order'
-                          : item.availability}
+                          ? 'New · Flagship'
+                          : 'Made to Order'}
                     </span>
-                    {item.galleryImages.length > 1 && (
-                      <span className="absolute bottom-3 left-3 bg-[#1c100b]/75 px-2.5 py-1 text-[9px] uppercase tracking-[0.18em] text-[#faf7f2]">
-                        {item.galleryImages.length} Angles
-                      </span>
-                    )}
-                  </Link>
 
-                  <div className="flex flex-1 flex-col justify-between border-t border-[#3d2419]/10 p-5 sm:p-6">
+                    {/* Interactive Angle Switcher Dots for Multi-Photo Listings */}
+                    {gallery.length > 1 && (
+                      <div
+                        className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1 sm:bottom-3 sm:left-3 sm:right-3"
+                        aria-label={`${item.name} photo angles`}
+                      >
+                        <div className="inline-flex items-center gap-1 rounded-full bg-[#1c100b]/75 px-2 py-1 backdrop-blur-xs">
+                          {gallery.map((_, idx) => (
+                            <button
+                              key={`${item.slug}-angle-${idx}`}
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault()
+                                setCardAngleMap((prev) => ({
+                                  ...prev,
+                                  [item.slug]: idx,
+                                }))
+                              }}
+                              aria-label={`View angle ${idx + 1} of ${item.name}`}
+                              className={`h-1.5 rounded-full transition-all ${
+                                activeAngle === idx
+                                  ? 'w-4 bg-[#d6b680]'
+                                  : 'w-1.5 bg-[#faf7f2]/55 hover:bg-[#faf7f2]'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <span className="hidden rounded bg-[#1c100b]/70 px-1.5 py-0.5 text-[8px] uppercase tracking-[0.14em] text-[#faf7f2] sm:inline-block">
+                          {gallery.length} Views
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Card Details — Scannable & Conversion-Focused */}
+                  <div className="flex flex-1 flex-col justify-between border-t border-[#dfd1c2]/70 p-3 sm:p-4">
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.22em] text-[#a57c45]">
-                        <span>{item.isBlackLabel ? 'Black Label' : item.collectionName}</span>
-                        <span className="text-[#6d5447]">{item.color}</span>
+                      <div className="flex items-center justify-between gap-1 text-[8.5px] uppercase tracking-[0.14em] text-[#a57c45] sm:text-[9.5px] sm:tracking-[0.18em]">
+                        <span className="truncate">{item.category}</span>
+                        <span className="shrink-0 text-[#6d5447]">{item.color}</span>
                       </div>
 
                       <Link href={`/collections/${item.slug}`}>
-                        <h2 className="mt-2 font-serif text-2xl font-normal leading-snug text-[#3d2419] transition-colors group-hover:text-[#a57c45]">
+                        <h2 className="mt-1 line-clamp-2 font-serif text-[15px] font-normal leading-snug text-[#3d2419] transition-colors group-hover:text-[#a57c45] sm:mt-1.5 sm:text-lg">
                           {item.name}
                         </h2>
                       </Link>
 
-                      <p className="mt-1 text-[11px] text-[#6d5447]">
+                      <p className="mt-0.5 truncate text-[10px] text-[#6d5447] sm:text-[11px]">
                         {item.fabricComposition}
                       </p>
 
+                      {/* Price Anchor & Value Frame */}
                       {item.isBlackLabel ? (
-                        <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.18em] text-[#3d2419]">
-                          <Lock className="h-3 w-3 text-[#a57c45]" strokeWidth={1.75} />
-                          <span>Price Upon Request</span>
-                        </p>
+                        <div className="mt-2 sm:mt-2.5">
+                          <p className="inline-flex items-center gap-1 text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#3d2419] sm:text-xs">
+                            <Lock className="h-3 w-3 shrink-0 text-[#a57c45]" strokeWidth={1.75} />
+                            <span>Price Upon Request</span>
+                          </p>
+                          <p className="mt-0.5 hidden text-[10px] text-[#6d5447] sm:block">
+                            Private mill cloth · Quote within 24h
+                          </p>
+                        </div>
+                      ) : item.priceAmount !== null ? (
+                        <div className="mt-2 sm:mt-2.5">
+                          <p className="font-serif text-base font-medium leading-none text-[#3d2419] sm:text-lg">
+                            {item.priceDisplay}
+                          </p>
+                          <p className="mt-1 hidden items-center gap-1 text-[10px] text-[#6d5447] sm:flex">
+                            <ShieldCheck className="h-3 w-3 shrink-0 text-[#a57c45]" strokeWidth={1.6} />
+                            <span>Custom cut &amp; 2 fittings included</span>
+                          </p>
+                        </div>
                       ) : (
-                        <p className="mt-2.5 flex items-baseline gap-2 text-base font-medium text-[#3d2419]">
-                          <span>{item.priceDisplay}</span>
-                          {item.priceAmount !== null && (
-                            <span className="text-[11px] font-normal text-[#6d5447]">
-                              · Fit Guarantee Included
-                            </span>
-                          )}
-                        </p>
+                        <div className="mt-2 sm:mt-2.5">
+                          <p className="text-[11px] font-medium text-[#3d2419] sm:text-xs">
+                            Tailored Around You
+                          </p>
+                          <p className="mt-0.5 hidden text-[10px] text-[#6d5447] sm:block">
+                            Pattern drafted to exact fit
+                          </p>
+                        </div>
                       )}
-
-                      <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#5c4337]">
-                        {item.description}
-                      </p>
                     </div>
 
-                    <div className="mt-6 border-t border-[#dfd1c2] pt-4">
+                    {/* Focused Action Row */}
+                    <div className="mt-3 border-t border-[#dfd1c2]/80 pt-2.5 sm:mt-4 sm:pt-3">
                       {item.isBlackLabel ? (
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-1.5 sm:gap-2">
                           <button
                             type="button"
                             onClick={() => setPricingProduct(item)}
-                            className="inline-flex flex-1 items-center justify-between border border-[#1c100b] bg-[#1c100b] px-4 py-3 text-[11px] uppercase tracking-[0.2em] text-[#d6b680] transition-colors hover:bg-[#3d2419] hover:text-[#faf7f2]"
+                            className="inline-flex flex-1 items-center justify-center gap-1.5 border border-[#1c100b] bg-[#1c100b] px-2.5 py-2 text-[9px] font-medium uppercase tracking-[0.14em] text-[#d6b680] transition-colors hover:bg-[#3d2419] hover:text-[#faf7f2] sm:justify-between sm:px-3.5 sm:py-2.5 sm:text-[10px] sm:tracking-[0.18em]"
                           >
                             <span>Get Pricing</span>
-                            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                            <ArrowRight className="hidden h-3 w-3 sm:block" strokeWidth={1.5} />
                           </button>
                           <Link
                             href={`/collections/${item.slug}`}
-                            className="inline-flex items-center justify-center border border-[#3d2419]/30 px-4 py-3 text-[10px] uppercase tracking-[0.18em] text-[#3d2419] transition-colors hover:border-[#3d2419]"
+                            className="hidden border border-[#dfd1c2] px-3 py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#3d2419] hover:border-[#3d2419] sm:inline-flex"
                           >
-                            Details
+                            View
                           </Link>
                         </div>
-                      ) : item.priceAmount !== null ? (
-                        <div className="flex items-center gap-2.5">
+                      ) : isDirectListing ? (
+                        <div className="flex items-center gap-1.5 sm:gap-2">
                           <Link
                             href={`/collections/${item.slug}`}
-                            className="inline-flex flex-1 items-center justify-between border border-[#3d2419] bg-[#3d2419] px-5 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#faf7f2] transition-colors hover:bg-[#1c100b]"
+                            className="inline-flex flex-1 items-center justify-center gap-1.5 border border-[#3d2419] bg-[#3d2419] px-2.5 py-2 text-[9px] font-medium uppercase tracking-[0.14em] text-[#faf7f2] transition-colors hover:bg-[#1c100b] sm:justify-between sm:px-3.5 sm:py-2.5 sm:text-[10px] sm:tracking-[0.18em]"
                           >
                             <span>Reserve &amp; Fit</span>
-                            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                            <ArrowRight className="hidden h-3 w-3 sm:block" strokeWidth={1.5} />
                           </Link>
                           <button
                             type="button"
                             title="Quick add size 40 to store bag"
                             aria-label={`Quick add ${item.name} to bag`}
                             onClick={() => handleQuickReserve(item, '40')}
-                            className="inline-flex items-center justify-center border border-[#c19a5b]/70 bg-[#faf7f2] px-3.5 py-3 text-[#3d2419] transition-colors hover:border-[#3d2419] hover:bg-[#efe6da]"
+                            className="inline-flex shrink-0 items-center justify-center border border-[#c19a5b]/70 bg-[#faf7f2] px-2.5 py-2 text-[#3d2419] transition-colors hover:border-[#3d2419] hover:bg-[#efe6da] sm:px-3 sm:py-2.5"
                           >
-                            <ShoppingBag className="h-4 w-4" strokeWidth={1.6} />
+                            <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.6} />
                           </button>
                         </div>
                       ) : (
                         <Link
                           href={`/collections/${item.slug}`}
-                          className="inline-flex w-full items-center justify-between border border-[#3d2419] bg-[#3d2419] px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-[#faf7f2] transition-colors hover:bg-[#2a1810]"
+                          className="inline-flex w-full items-center justify-center gap-1.5 border border-[#3d2419] bg-[#fdfbf8] px-2.5 py-2 text-[9px] font-medium uppercase tracking-[0.14em] text-[#3d2419] transition-colors hover:bg-[#3d2419] hover:text-[#faf7f2] sm:justify-between sm:px-3.5 sm:py-2.5 sm:text-[10px] sm:tracking-[0.18em]"
                         >
-                          <span className="inline-flex items-center gap-2">
-                            <Sparkles className="h-3.5 w-3.5 text-[#d6b680]" strokeWidth={1.5} />
-                            <span>Commission This Cut</span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <Sparkles className="hidden h-3 w-3 text-[#a57c45] sm:block" strokeWidth={1.5} />
+                            <span>Explore &amp; Order</span>
                           </span>
-                          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                          <ArrowRight className="hidden h-3 w-3 sm:block" strokeWidth={1.5} />
                         </Link>
                       )}
                     </div>

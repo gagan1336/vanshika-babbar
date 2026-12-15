@@ -1052,7 +1052,7 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
                     engage()
                     setListOpen((v) => !v)
                   }}
-                  className="cursor-pointer border-0 border-b border-[#d6cfc3] bg-transparent pb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6f675c] transition-colors hover:border-[#14110f] hover:text-[#14110f]"
+                  className="cursor-pointer border-0 border-b border-[#d6cfc3] bg-transparent pb-1 text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#6f675c] transition-colors hover:border-[#14110f] hover:text-[#14110f]"
                 >
                   {listOpen ? 'Close Index' : 'List View'}
                 </button>
@@ -1393,22 +1393,22 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
                   aria-label="Complete collection index"
                 >
                   <div className="mx-auto max-w-4xl">
-                    <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#d6cfc3] pb-4">
+                    <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#d6cfc3] pb-3.5">
                       <div>
-                        <span className="rw__eyebrow">Complete Index</span>
-                        <h2 className="mt-1.5 font-serif text-2xl font-medium text-[#14110f] sm:mt-2 sm:text-3xl">
+                        <span className="rw__eyebrow !text-[9px]">Complete Index</span>
+                        <h2 className="mt-1 font-serif text-xl font-medium text-[#14110f] sm:text-2xl">
                           All Seven Tailored Looks
                         </h2>
                       </div>
                       <button
                         type="button"
                         onClick={() => setListOpen(false)}
-                        className="cursor-pointer border border-[#d6cfc3] bg-transparent px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#14110f] hover:border-[#14110f]"
+                        className="cursor-pointer border border-[#d6cfc3] bg-transparent px-3.5 py-1.5 text-[9.5px] font-medium uppercase tracking-[0.18em] text-[#14110f] hover:border-[#14110f]"
                       >
                         Close Index
                       </button>
                     </div>
-                    <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                       {looks.map((look, idx) => (
                         <button
                           key={look.slug}
@@ -1417,7 +1417,7 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
                             setListOpen(false)
                             goToIndex(idx)
                           }}
-                          className={`group cursor-pointer border p-4 text-left transition-colors ${
+                          className={`group cursor-pointer border p-2.5 text-left transition-colors sm:p-3 ${
                             idx === activeIndex
                               ? 'border-[#14110f] bg-[#f5f1ea]'
                               : 'border-[#d6cfc3] bg-white hover:border-[#14110f]'
@@ -1427,7 +1427,7 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
                             className={`w-full overflow-hidden ${
                               isSeamlessLook(look.slug, look.imageUrl)
                                 ? 'aspect-[571/1024] bg-[#f2eee5]'
-                                : 'aspect-[7.5/16] border border-[#d6cfc3] bg-[#fbf9f5] p-2'
+                                : 'aspect-[7.5/16] border border-[#d6cfc3] bg-[#fbf9f5] p-1.5'
                             }`}
                           >
                             <img
@@ -1440,10 +1440,10 @@ export function TheRack({ looks }: { looks: RackLook[] }) {
                               }`}
                             />
                           </div>
-                          <span className="mt-3 block text-[10px] uppercase tracking-[0.2em] text-[#a88a4e]">
+                          <span className="mt-2.5 block text-[9px] uppercase tracking-[0.16em] text-[#a88a4e]">
                             Look {look.number} · {look.tagline}
                           </span>
-                          <h3 className="mt-1 font-serif text-xl font-medium text-[#14110f]">
+                          <h3 className="mt-0.5 font-serif text-base font-medium leading-snug text-[#14110f] sm:text-lg">
                             {look.name}
                           </h3>
                         </button>
